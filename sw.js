@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pokeidle200-v1';
+const CACHE_NAME = 'pokeidle200-v3';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -4,18 +4,24 @@ export class MapEngine {
     this.ctx = canvas.getContext('2d');
     this.ctx.imageSmoothingEnabled = false;
     this.data = dataLoader;
-    this.tileSize = 24;
+
+    // GBA zoomed camera: 32px per tile -> 12x9 visible tiles on 384x288 canvas
+    this.tileSize = 32;
     this.currentMap = null;
     this.animTick = 0;
-
-    // Smooth walking interpolation
-    this.renderX = 7;
-    this.renderY = 7;
     this.stepFrame = 0;
 
-    // Cache for pre-rendered pixel-art tiles (16x16 upscaled cleanly to 24x24)
-    this.tileCache = {};
-    this.lastThemeKey = '';
+    // Load real Pokémon Emerald tileset (256x128, 16x16 tiles)
+    this.tileset = new Image();
+    this.tilesetLoaded = false;
+    this.tileset.onload = () => { this.tilesetLoaded = true; };
+    this.tileset.src = './assets/tilesets/hoenn_tileset.png';
+
+    // Load real GBA Brendan sprite sheet (60x96 -> 3 frames x 4 directions, 20x24 per frame)
+    this.trainerSheet = new Image();
+    this.trainerLoaded = false;
+    this.trainerSheet.onload = () => { this.trainerLoaded = true; };
+    this.trainerSheet.src = './assets/sprites/characters/brendan.png';
   }
 
   async setMap(mapId, state, customSpawn = null) {
@@ -30,9 +36,6 @@ export class MapEngine {
       state.world.x = this.currentMap.spawn.x;
       state.world.y = this.currentMap.spawn.y;
     }
-    this.renderX = state.world.x;
-    this.renderY = state.world.y;
-    this.buildTileSprites(this.currentMap.theme);
     this.render(state);
   }
 
@@ -102,395 +105,122 @@ export class MapEngine {
     return best;
   }
 
-  // Helper: create a 16x16 offscreen pixel-art sprite from an ASCII grid
-  makePixelSprite(grid, palette, w = 16, h = 16) {
-    const c = document.createElement('canvas');
-    c.width = w;
-    c.height = h;
-    const g = c.getContext('2d');
-    for (let y = 0; y < grid.length; y++) {
-      const row = grid[y];
-      for (let x = 0; x < row.length; x++) {
-        const ch = row[x];
-        if (ch !== '.' && palette[ch]) {
-          g.fillStyle = palette[ch];
-          g.fillRect(x, y, 1, 1);
-        }
-      }
-    }
-    return c;
-  }
-
-  // Build GBA Ruby/Sapphire inspired 16x16 pixel-art tiles
-  buildTileSprites(theme) {
-    const t = theme || { grass: '#68b860', tallGrass: '#388848', path: '#e8d098', tree: '#206038' };
-    const key = JSON.stringify(t);
-    if (this.lastThemeKey === key) return;
-    this.lastThemeKey = key;
-
-    // 0: GBA Grass (vibrant Ruby/Sapphire palette with subtle tufts)
-    this.tileCache.grass = this.makePixelSprite([
-      'GGGGGGGGGGGGGGGG',
-      'GGLGGGGGGGGGGGGG',
-      'GGGGGGGGGGGGDGGG',
-      'GGGGGGGGGGGGGGGG',
-      'GGGGGGDGGGGGGGGG',
-      'GGGGGGGGGGGGGGGG',
-      'GGGGGGGGGGGLGGGG',
-      'GGGGGGGGGGGGGGGG',
-      'GGDGGGGGGGGGGGGG',
-      'GGGGGGGGGGGGGGGG',
-      'GGGGGGGGGGDGGGGG',
-      'GGGGGGGGGGGGGGGG',
-      'GGGGLGGGGGGGGGGG',
-      'GGGGGGGGGGGGGGGG',
-      'GGGGGGGGGGGGGGDG',
-      'GGGGGGGGGGGGGGGG'
-    ], { G: '#70c068', L: '#88d878', D: '#58a850' });
-
-    // Flower variant for visual richness
-    this.tileCache.flower = this.makePixelSprite([
-      'GGGGGGGGGGGGGGGG',
-      'GGGGGGGGGGGGGGGG',
-      'GGGGGRRGGGGGGGGG',
-      'GGGGRYYRGGGGGGGG',
-      'GGGGGRRGGGGGGGGG',
-      'GGGGGDGGGGGGGGGG',
-      'GGGGGGGGGGGGGGGG',
-      'GGGGGGGGGGGGGGGG',
-      'GGGGGGGGGGWWGGGG',
-      'GGGGGGGGGWYYWGGG',
-      'GGGGGGGGGGWWGGGG',
-      'GGGGGGGGGGDGGGGG',
-      'GGGGGGGGGGGGGGGG',
-      'GGGGGGGGGGGGGGGG',
-      'GGGGGGGGGGGGGGGG',
-      'GGGGGGGGGGGGGGGG'
-    ], { G: '#70c068', D: '#408840', R: '#f05050', Y: '#f8e050', W: '#f8f8f8' });
-
-    // 1: GBA Ruby/Sapphire Lush Rounded Tree with dark outline & canopy highlights
-    this.tileCache.tree = this.makePixelSprite([
-      '....OOOOOOOO....',
-      '..OOLLLLLLLLOO..',
-      '.OLLHHHHHHHHLLO.',
-      '.OLHHLLLLLLHHLO.',
-      'OLHLLMMMMMMLLHLO',
-      'OLHMMMMMMMMMMHLO',
-      'OMMMMMMMMMMMMMMO',
-      'OMMMDDDDDDDDMMMO',
-      'OMMDDDDDDDDDDMMO',
-      '.ODDDDDDDDDDDDO.',
-      '.OODDDDDDDDDDOO.',
-      '..OODDDDDDDDOO..',
-      '....OOTTTTOO....',
-      '....OTBTTBTO....',
-      '...OOTBTTBTOO...',
-      '...SSSSSSSSSS...'
-    ], {
-      O: '#183828', // outline
-      H: '#98e070', // bright highlight
-      L: '#68c058', // light leaf
-      M: '#409848', // mid leaf
-      D: '#287038', // dark shadow leaf
-      T: '#986838', // trunk
-      B: '#704820', // trunk shadow
-      S: 'rgba(0,0,0,0.28)'
-    });
-
-    // 2: GBA Tall Grass (2 frames for swaying animation)
-    this.tileCache.tallGrass0 = this.makePixelSprite([
-      'GGGGGGGGGGGGGGGG',
-      'G.L..L..L..L..LG',
-      'GDL.DL.DL.DL.DLG',
-      'GDMLDMLDMLDMLDMG',
-      'G.D..D..D..D..DG',
-      'G.L..L..L..L..LG',
-      'GDL.DL.DL.DL.DLG',
-      'GDMLDMLDMLDMLDMG',
-      'G.D..D..D..D..DG',
-      'G.L..L..L..L..LG',
-      'GDL.DL.DL.DL.DLG',
-      'GDMLDMLDMLDMLDMG',
-      'GDDDDDDDDDDDDDDG',
-      'GGGGGGGGGGGGGGGG',
-      'GGGGGGGGGGGGGGGG',
-      'GGGGGGGGGGGGGGGG'
-    ], { G: '#58a850', L: '#78d060', M: '#388840', D: '#205828' });
-
-    this.tileCache.tallGrass1 = this.makePixelSprite([
-      'GGGGGGGGGGGGGGGG',
-      'G..L..L..L..L..G',
-      'G.DL.DL.DL.DL.DG',
-      'GDMLDMLDMLDMLDMG',
-      'G.D..D..D..D..DG',
-      'G..L..L..L..L..G',
-      'G.DL.DL.DL.DL.DG',
-      'GDMLDMLDMLDMLDMG',
-      'G.D..D..D..D..DG',
-      'G..L..L..L..L..G',
-      'G.DL.DL.DL.DL.DG',
-      'GDMLDMLDMLDMLDMG',
-      'GDDDDDDDDDDDDDDG',
-      'GGGGGGGGGGGGGGGG',
-      'GGGGGGGGGGGGGGGG',
-      'GGGGGGGGGGGGGGGG'
-    ], { G: '#58a850', L: '#78d060', M: '#388840', D: '#205828' });
-
-    // 3: GBA Warm Sandy Path
-    this.tileCache.path = this.makePixelSprite([
-      'PPPPPPPPPPPPPPPP',
-      'PPPLPPPPPPPPPPPP',
-      'PPPPPPPPPPDPPPPP',
-      'PPPPPPPPPPPPPPPP',
-      'PPPPDPPPPPPPPPPP',
-      'PPPPPPPPPPPPPPPP',
-      'PPPPPPPPPPPLPPPP',
-      'PPPPPPPPPPPPPPPP',
-      'PPDPPPPPPPPPPPPP',
-      'PPPPPPPPPPPPPPPP',
-      'PPPPPPPPPPDPPPPP',
-      'PPPPPPPPPPPPPPPP',
-      'PPPPPLPPPPPPPPPP',
-      'PPPPPPPPPPPPPPPP',
-      'PPPPPPPPPPPPDPPP',
-      'PPPPPPPPPPPPPPPP'
-    ], { P: '#e8d098', L: '#f8e8b8', D: '#d0b078' });
-
-    // 4: GBA Shimmering Water (2 frames)
-    this.tileCache.water0 = this.makePixelSprite([
-      'WWWWWWWWWWWWWWWW',
-      'WWLLLWWWWWWWWWWW',
-      'WWWWWWWWWWWLLLWW',
-      'WWWWWWWWWWWWWWWW',
-      'WWWWWWDDWWWWWWWW',
-      'WWWWWWWWWWWWWWWW',
-      'WLLLWWWWWWWWWWWW',
-      'WWWWWWWWWWLLLWWW',
-      'WWWWWWWWWWWWWWWW',
-      'WWWWWWWLLLWWWWWW',
-      'WWWWWWWWWWWWWWWW',
-      'WWDDWWWWWWWWWWWW',
-      'WWWWWWWWWWWWLLLW',
-      'WWWWWWWWWWWWWWWW',
-      'WWWWLLLWWWWWWWWW',
-      'WWWWWWWWWWWWWWWW'
-    ], { W: '#4898f0', L: '#88d0f8', D: '#3078d0' });
-
-    this.tileCache.water1 = this.makePixelSprite([
-      'WWWWWWWWWWWWWWWW',
-      'WWWWLLLWWWWWWWWW',
-      'WWWWWWWWWWWWWLLW',
-      'WWWWWWWWWWWWWWWW',
-      'WWWWWWWWDDWWWWWW',
-      'WWWWWWWWWWWWWWWW',
-      'WWWLLLWWWWWWWWWW',
-      'WWWWWWWWWWWWLLLW',
-      'WWWWWWWWWWWWWWWW',
-      'WWWWWWWWWLLLWWWW',
-      'WWWWWWWWWWWWWWWW',
-      'WWWWDDWWWWWWWWWW',
-      'WLLLWWWWWWWWWWWW',
-      'WWWWWWWWWWWWWWWW',
-      'WWWWWWLLLWWWWWWW',
-      'WWWWWWWWWWWWWWWW'
-    ], { W: '#4898f0', L: '#88d0f8', D: '#3078d0' });
-
-    // 5: GBA Pokémon Center (curved red roof, white Pokéball emblem, glass door)
-    this.tileCache.pokecenter = this.makePixelSprite([
-      '..OOOOOOOOOOOO..',
-      '.ORRRRRRRRRRRRO.',
-      'ORRRHHHHHHHHHRRO',
-      'ORRRRRWWWRRRRRRO',
-      'ORRRRWRRRWRRRRRO',
-      'ODDDDWWWWWDDDDDO',
-      'OOOOOOOOOOOOOOOO',
-      'OWWWWWWWWWWWWWWO',
-      'OWBBWDDDDDDWBBWO',
-      'OWBBWDGGGGDWBBWO',
-      'OWWWWDGGGGDWWWWO',
-      'OWWWWDGGGGDWWWWO',
-      'OWWWWDGGGGDWWWWO',
-      'OGGGGGGGGGGGGGGO',
-      'OOOOOOOOOOOOOOOO',
-      '.SSSSSSSSSSSSSS.'
-    ], {
-      O: '#202030', R: '#e84848', H: '#ff7878', D: '#b02828',
-      W: '#f8f8f8', B: '#68c0f8', G: '#a8d8f8', S: 'rgba(0,0,0,0.28)'
-    });
-
-    // 6: GBA Pokémon Gym (blue/gold roof, emblem, entrance)
-    this.tileCache.gym = this.makePixelSprite([
-      '..OOOOOOOOOOOO..',
-      '.OBBBBBBBBBBBBO.',
-      'OBBBHHHHHHHHHBBO',
-      'OBBBBYYYYYBBBBBO',
-      'OBBBBYBBBYBBBBBO',
-      'ODDDDYYYYYDDDDDO',
-      'OOOOOOOOOOOOOOOO',
-      'OCCCCCCCCCCCCCCO',
-      'OCWWCWWWWWWCWWCO',
-      'OCWWCWPPPPWCWWCO',
-      'OCCCCWPPPPWCCCCO',
-      'OCCCCWPPPPWCCCCO',
-      'OCCCCWPPPPWCCCCO',
-      'OCCCCCCCCCCCCCCO',
-      'OOOOOOOOOOOOOOOO',
-      '.SSSSSSSSSSSSSS.'
-    ], {
-      O: '#202030', B: '#4868c8', H: '#7898f8', D: '#284090',
-      Y: '#f8d038', C: '#d8dce8', W: '#f8f8f8', P: '#583888', S: 'rgba(0,0,0,0.28)'
-    });
-
-    // GBA-style Trainer (Brendan/Ruby inspired: white/red beanie, red jacket, black shorts)
-    const pal = {
-      O: '#181820', W: '#f8f8f8', R: '#e83838', D: '#a82020',
-      H: '#383030', S: '#f8c898', E: '#181828', B: '#304058', G: '#48b848'
-    };
-
-    this.tileCache.trainer_down = this.makePixelSprite([
-      '....OOOOOOOO....',
-      '...OWWWWWWWWO...',
-      '..OWWRRRRRRWWO..',
-      '..OOGGGGGGGGOO..',
-      '..OHSSSSSSSSHO..',
-      '..OHSEESSEESHO..',
-      '..OOHSSSSSSHOO..',
-      '...OORRRRRROO...',
-      '..ORRRRRRRRRRO..',
-      '..ORWRRRRRRWRO..',
-      '..OOSRRRRRRSOO..',
-      '...OOBBBBBBOO...',
-      '...OOBBOOBBOO...',
-      '...OORROORROO...',
-      '....OO....OO....',
-      '................'
-    ], pal);
-
-    this.tileCache.trainer_up = this.makePixelSprite([
-      '....OOOOOOOO....',
-      '...OWWWWWWWWO...',
-      '..OWWWWWWWWWWO..',
-      '..OWWRRRRRRWWO..',
-      '..OHHHHHHHHHHO..',
-      '..OHHHHHHHHHHO..',
-      '..OOHHHHHHHHOO..',
-      '...OORRRRRROO...',
-      '..ORRRRRRRRRRO..',
-      '..ORRRRRRRRRRO..',
-      '..OORRRRRRRROO..',
-      '...OOBBBBBBOO...',
-      '...OOBBOOBBOO...',
-      '...OORROORROO...',
-      '....OO....OO....',
-      '................'
-    ], pal);
-
-    this.tileCache.trainer_left = this.makePixelSprite([
-      '....OOOOOOOO....',
-      '...OWWWWWWWWO...',
-      '..OWWRRRRRRWWO..',
-      '..OOGGGGGGGGOO..',
-      '..OSSSSSSHHHHO..',
-      '..OSEESSSHHHHO..',
-      '..OSSSSSSHHHHO..',
-      '...OORRRRRROO...',
-      '...ORRRRRRRRO...',
-      '...OSRRRRRRRO...',
-      '...OORRRRRROO...',
-      '....OBBBBBBO....',
-      '....OOBBBBOO....',
-      '....OORRRROO....',
-      '.....OO..OO.....',
-      '................'
-    ], pal);
-
-    this.tileCache.trainer_right = this.makePixelSprite([
-      '....OOOOOOOO....',
-      '...OWWWWWWWWO...',
-      '..OWWRRRRRRWWO..',
-      '..OOGGGGGGGGOO..',
-      '..OHHHHSSSSSSO..',
-      '..OHHHHSSSEESO..',
-      '..OHHHHSSSSSSO..',
-      '...OORRRRRROO...',
-      '...ORRRRRRRRO...',
-      '...ORRRRRRRSO...',
-      '...OORRRRRROO...',
-      '....OBBBBBBO....',
-      '....OOBBBBOO....',
-      '....OORRRROO....',
-      '.....OO..OO.....',
-      '................'
-    ], pal);
+  drawTile(sx, sy, sw, sh, dx, dy, dw, dh) {
+    this.ctx.drawImage(this.tileset, sx * 16, sy * 16, sw * 16, sh * 16, dx, dy, dw, dh);
   }
 
   render(state) {
     if (!this.currentMap) return;
-    this.buildTileSprites(this.currentMap.theme);
     this.animTick++;
 
     const ctx = this.ctx;
     ctx.imageSmoothingEnabled = false;
     const T = this.tileSize;
-    const frame = (this.animTick >> 1) % 2;
+    const mapW = this.currentMap.width * T;
+    const mapH = this.currentMap.height * T;
 
+    // Camera centered on player, clamped to map bounds
+    let camX = Math.floor(state.world.x * T + T / 2 - this.canvas.width / 2);
+    let camY = Math.floor(state.world.y * T + T / 2 - this.canvas.height / 2);
+    camX = Math.max(0, Math.min(Math.max(0, mapW - this.canvas.width), camX));
+    camY = Math.max(0, Math.min(Math.max(0, mapH - this.canvas.height), camY));
+
+    ctx.fillStyle = '#183828';
+    ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+    if (!this.tilesetLoaded) {
+      ctx.fillStyle = '#68b860';
+      ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+      return;
+    }
+
+    const buildings = [];
+
+    // PASS 1: Ground layer (grass, flowers, tall grass, path, water)
     for (let y = 0; y < this.currentMap.height; y++) {
       for (let x = 0; x < this.currentMap.width; x++) {
         const tile = this.currentMap.tiles[y][x];
-        const px = x * T;
-        const py = y * T;
+        const dx = x * T - camX;
+        const dy = y * T - camY;
+        if (dx + T < 0 || dy + T < 0 || dx > this.canvas.width || dy > this.canvas.height) {
+          if (tile === 5 || tile === 6) buildings.push({ tile, x, y });
+          continue;
+        }
 
-        // Always draw base grass underneath transparent sprites
-        const isFlower = tile === 0 && ((x * 7 + y * 13) % 19 === 0);
-        ctx.drawImage(isFlower ? this.tileCache.flower : this.tileCache.grass, px, py, T, T);
+        // Base Hoenn grass
+        const gCol = ((x + y) % 2 === 0) ? 0 : 1;
+        this.drawTile(gCol, 0, 1, 1, dx, dy, T, T);
 
-        if (tile === 1) {
-          ctx.drawImage(this.tileCache.tree, px, py, T, T);
+        if (tile === 0) {
+          if ((x * 7 + y * 13) % 17 === 0) {
+            this.drawTile(2, 0, 1, 1, dx, dy, T, T); // Hoenn flowers
+          }
         } else if (tile === 2) {
-          ctx.drawImage(frame === 0 ? this.tileCache.tallGrass0 : this.tileCache.tallGrass1, px, py, T, T);
+          this.drawTile(3, 0, 1, 1, dx, dy, T, T); // Tall grass
         } else if (tile === 3 || tile === 7) {
-          ctx.drawImage(this.tileCache.path, px, py, T, T);
-          // Subtle GBA path edge border against grass
-          ctx.fillStyle = '#b89458';
-          if (this.getTile(x, y - 1) !== 3 && this.getTile(x, y - 1) !== 7) ctx.fillRect(px, py, T, 2);
-          if (this.getTile(x, y + 1) !== 3 && this.getTile(x, y + 1) !== 7) ctx.fillRect(px, py + T - 2, T, 2);
-          if (this.getTile(x - 1, y) !== 3 && this.getTile(x - 1, y) !== 7) ctx.fillRect(px, py, 2, T);
-          if (this.getTile(x + 1, y) !== 3 && this.getTile(x + 1, y) !== 7) ctx.fillRect(px + T - 2, py, 2, T);
+          // Auto-tiled 3x3 Hoenn path
+          const up = this.getTile(x, y - 1) === 3 || this.getTile(x, y - 1) === 7;
+          const dn = this.getTile(x, y + 1) === 3 || this.getTile(x, y + 1) === 7;
+          const lt = this.getTile(x - 1, y) === 3 || this.getTile(x - 1, y) === 7;
+          const rt = this.getTile(x + 1, y) === 3 || this.getTile(x + 1, y) === 7;
+          const px = !lt ? 0 : (!rt ? 2 : 1);
+          const py = !up ? 1 : (!dn ? 3 : 2);
+          this.drawTile(px, py, 1, 1, dx, dy, T, T);
 
           if (tile === 7) {
-            // Warp arrow indicator
-            ctx.fillStyle = '#facc15';
-            ctx.fillRect(px + 8, py + 8, 8, 8);
+            ctx.fillStyle = 'rgba(250, 204, 21, 0.85)';
+            ctx.fillRect(dx + 10, dy + 10, 12, 12);
             ctx.fillStyle = '#ffffff';
-            ctx.fillRect(px + 10, py + 10, 4, 4);
+            ctx.fillRect(dx + 13, dy + 13, 6, 6);
           }
         } else if (tile === 4) {
-          ctx.drawImage(frame === 0 ? this.tileCache.water0 : this.tileCache.water1, px, py, T, T);
-          // Shoreline border against non-water tiles
+          this.drawTile(4, 0, 1, 1, dx, dy, T, T); // Water
+          // Subtle shoreline edge
           ctx.fillStyle = '#e8d098';
-          if (this.getTile(x, y - 1) !== 4) ctx.fillRect(px, py, T, 3);
-          if (this.getTile(x, y + 1) !== 4) ctx.fillRect(px, py + T - 2, T, 2);
-          if (this.getTile(x - 1, y) !== 4) ctx.fillRect(px, py, 2, T);
-          if (this.getTile(x + 1, y) !== 4) ctx.fillRect(px + T - 2, py, 2, T);
-        } else if (tile === 5) {
-          ctx.drawImage(this.tileCache.pokecenter, px, py, T, T);
-        } else if (tile === 6) {
-          ctx.drawImage(this.tileCache.gym, px, py, T, T);
+          if (this.getTile(x, y - 1) !== 4) ctx.fillRect(dx, dy, T, 3);
+          if (this.getTile(x, y + 1) !== 4) ctx.fillRect(dx, dy + T - 3, T, 3);
+          if (this.getTile(x - 1, y) !== 4) ctx.fillRect(dx, dy, 3, T);
+          if (this.getTile(x + 1, y) !== 4) ctx.fillRect(dx + T - 3, dy, 3, T);
+        } else if (tile === 1) {
+          // Lush Hoenn tree (scaled cleanly from 2x2 tile)
+          this.drawTile(4, 1, 2, 2, dx - 4, dy - 10, T + 8, T + 10);
+        } else if (tile === 5 || tile === 6) {
+          buildings.push({ tile, x, y });
         }
       }
     }
 
-    // Draw GBA Trainer with subtle shadow and step bobbing
-    const tx = state.world.x * T;
-    const ty = state.world.y * T - 4; // Slight 3/4 GBA perspective overlap
-    const bob = (this.stepFrame % 2 === 1) ? -1 : 0;
+    // PASS 2: Multi-tile Buildings (Pokémon Center & Gym)
+    for (const b of buildings) {
+      const dx = b.x * T - camX;
+      const dy = b.y * T - camY;
+      if (b.tile === 5) {
+        // 4x4 Pokémon Center anchored nicely above its door tile
+        this.drawTile(0, 4, 4, 4, dx - Math.floor(T * 0.9), dy - Math.floor(T * 1.6), Math.floor(T * 2.8), Math.floor(T * 2.6));
+      } else if (b.tile === 6) {
+        // 5x3 Pokémon Gym anchored above its entrance tile
+        this.drawTile(5, 4, 5, 3, dx - Math.floor(T * 1.1), dy - Math.floor(T * 1.3), Math.floor(T * 3.2), Math.floor(T * 2.3));
+      }
+    }
 
-    ctx.fillStyle = 'rgba(0,0,0,0.32)';
+    // PASS 3: GBA Trainer (Brendan)
+    const tx = state.world.x * T - camX;
+    const ty = state.world.y * T - camY;
+
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
     ctx.beginPath();
-    ctx.ellipse(tx + T / 2, state.world.y * T + T - 4, 7, 3.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(tx + T / 2, ty + T - 4, 9, 4, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    const spriteKey = 'trainer_' + (state.world.dir || 'down');
-    ctx.drawImage(this.tileCache[spriteKey] || this.tileCache.trainer_down, tx, ty + bob, T, T);
+    if (this.trainerLoaded) {
+      const dirRow = { down: 0, up: 1, left: 2, right: 3 }[state.world.dir || 'down'] ?? 0;
+      const frameCol = [0, 1, 0, 2][this.stepFrame % 4];
+      // Upscale 20x24 cleanly to 30x36 so Brendan matches GBA proportions
+      ctx.drawImage(
+        this.trainerSheet,
+        frameCol * 20, dirRow * 24, 20, 24,
+        tx + 1, ty - 8, 30, 36
+      );
+    }
   }
 }
