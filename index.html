@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PokéIdle 200</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#181825" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PokéIdle" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- TOP HUD BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="region-pill" id="hudRegion">Kanto</span>
+      <span class="map-name" id="hudMapName">Pueblo Paleta</span>
+    </div>
+    <div class="topbar-right">
+      <span class="stat-pill">💰 <strong id="hudMoney">0</strong></span>
+      <span class="stat-pill">🏅 <strong id="hudBadges">0</strong>/9</span>
+      <button class="mode-btn auto" id="btnModeToggle" title="Cambiar Auto / Manual">🤖 AUTO</button>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT -->
+  <main class="app-main" id="appMain">
+    <!-- TAB 0: JUEGO (MAPA 2D + COMBATE + CONTROLES) -->
+    <section class="tab-view active" id="tabGame">
+      <!-- 2D Pixel-Art Map Canvas -->
+      <div class="map-wrapper">
+        <canvas id="mapCanvas" width="384" height="288"></canvas>
+        <div class="map-overlay-top">
+          <span class="lvl-tag" id="hudRouteLevels">Nv. 2–5</span>
+          <div class="speed-group">
+            <button class="mini-btn" id="btnSpeed">⚡ x1</button>
+            <button class="mini-btn" id="btnHealQuick" title="Curar equipo">❤️ Curar</button>
+            <button class="mini-btn boss-btn" id="btnChallengeBoss" title="Retar Líder de Región">🏆 Líder</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Battle Arena Card -->
+      <div class="battle-card" id="battleCard">
+        <div class="battle-fighters">
+          <!-- Player Pokémon -->
+          <div class="fighter player-side">
+            <div class="fighter-info">
+              <div class="fighter-head">
+                <span class="f-name" id="pName">---</span>
+                <span class="f-lvl" id="pLvl">Nv.1</span>
+              </div>
+              <div class="hp-bar"><div class="hp-fill" id="pHpBar" style="width:100%"></div></div>
+              <div class="xp-bar"><div class="xp-fill" id="pXpBar" style="width:0%"></div></div>
+              <div class="f-hp-text" id="pHpText">0/0</div>
+            </div>
+            <img id="pSprite" class="pixel-sprite" alt="Tu Pokémon" />
+          </div>
+
+          <div class="vs-badge" id="vsBadge">VS</div>
+
+          <!-- Enemy Pokémon -->
+          <div class="fighter enemy-side">
+            <img id="eSprite" class="pixel-sprite" alt="Rival" />
+            <div class="fighter-info">
+              <div class="fighter-head">
+                <span class="f-name" id="eName">Buscando...</span>
+                <span class="f-lvl" id="eLvl"></span>
+              </div>
+              <div class="hp-bar"><div class="hp-fill enemy" id="eHpBar" style="width:0%"></div></div>
+              <div class="f-hp-text" id="eHpText">Camina por la hierba</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="battle-log" id="battleLog">Listo para explorar en modo automático o manual.</div>
+
+        <!-- Manual Battle Actions (visible when in battle & MANUAL mode, or quick-catch anytime) -->
+        <div class="battle-actions" id="manualBattleActions" style="display:none;">
+          <div class="moves-grid" id="movesGrid"></div>
+          <div class="catch-row">
+            <button class="act-btn ball-btn" data-ball="pokeball">🔴 Poké (<span id="cntPokeball">0</span>)</button>
+            <button class="act-btn ball-btn" data-ball="superball">🔵 Super (<span id="cntSuperball">0</span>)</button>
+            <button class="act-btn ball-btn" data-ball="ultraball">🟡 Ultra (<span id="cntUltraball">0</span>)</button>
+            <button class="act-btn run-btn" id="btnRun">🏃 Huir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manual Touch D-Pad (shown in MANUAL mode) -->
+      <div class="manual-controls" id="manualControls" style="display:none;">
+        <div class="dpad">
+          <button class="d-btn up" data-dir="up">▲</button>
+          <button class="d-btn left" data-dir="left">◀</button>
+          <div class="d-center"></div>
+          <button class="d-btn right" data-dir="right">▶</button>
+          <button class="d-btn down" data-dir="down">▼</button>
+        </div>
+        <div class="ab-pad">
+          <button class="ab-btn btn-b" id="btnManualB">B</button>
+          <button class="ab-btn btn-a" id="btnManualA">A</button>
+        </div>
+      </div>
+
+      <!-- Compact Auto Rules Strip (shown in AUTO mode) -->
+      <div class="auto-strip" id="autoStrip">
+        <label class="toggle-chip"><input type="checkbox" id="chkCatchNew" checked /> Capturar nuevos</label>
+        <label class="toggle-chip"><input type="checkbox" id="chkCatchShiny" checked /> ✨ Shinies</label>
+        <label class="toggle-chip"><input type="checkbox" id="chkCatchAll" /> Todos</label>
+        <select id="selAutoBall" class="mini-select" aria-label="Ball automática">
+          <option value="pokeball">🔴 Poké Ball</option>
+          <option value="superball">🔵 Super Ball</option>
+          <option value="ultraball">🟡 Ultra Ball</option>
+          <option value="masterball">🟣 Master Ball</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- TAB 1: EQUIPO Y PC -->
+    <section class="tab-view" id="tabTeam">
+      <div class="panel-header">
+        <h2>Tu Equipo (<span id="teamCount">0</span>/6)</h2>
+        <button class="mini-btn" id="btnHealTeamTab">❤️ Curar todo</button>
+      </div>
+      <div class="card-grid" id="teamList"></div>
+
+      <div class="panel-header" style="margin-top:14px;">
+        <h2>Caja PC (<span id="pcCount">0</span>)</h2>
+        <span class="muted">Toca para mover al equipo</span>
+      </div>
+      <div class="card-grid" id="pcList"></div>
+    </section>
+
+    <!-- TAB 2: REGIONES Y MAPAS -->
+    <section class="tab-view" id="tabRegions">
+      <div class="panel-header">
+        <h2>9 Regiones (Nv. 1 – 200)</h2>
+        <span class="muted">Derrota al Líder para avanzar</span>
+      </div>
+      <div class="regions-list" id="regionsList"></div>
+    </section>
+
+    <!-- TAB 3: POKÉDEX -->
+    <section class="tab-view" id="tabDex">
+      <div class="panel-header">
+        <h2>Pokédex Nacional</h2>
+        <span class="muted" id="dexStats">0 capturados · 0 ✨</span>
+      </div>
+      <input type="text" id="dexSearch" class="search-input" placeholder="Buscar por nombre o número (1–1025)..." />
+      <div class="dex-grid" id="dexList"></div>
+    </section>
+
+    <!-- TAB 4: TIENDA Y AJUSTES -->
+    <section class="tab-view" id="tabShop">
+      <div class="panel-header">
+        <h2>Tienda Pokémon</h2>
+        <span class="stat-pill">💰 <strong id="shopMoney">0</strong></span>
+      </div>
+      <div class="shop-list" id="shopList"></div>
+
+      <div class="panel-header" style="margin-top:16px;">
+        <h2>Sincronizar iPhone ↔ Samsung</h2>
+      </div>
+      <div class="settings-box">
+        <p class="muted">Tu partida se guarda sola sin conexión. Usa estos botones para pasar tu progreso entre dispositivos:</p>
+        <div class="btn-row">
+          <button class="act-btn" id="btnExportSave">📤 Exportar código</button>
+          <button class="act-btn" id="btnImportSave">📥 Importar código</button>
+        </div>
+        <textarea id="saveCodeBox" class="code-area" rows="3" placeholder="Aquí aparecerá o puedes pegar tu código de partida..."></textarea>
+        <button class="act-btn danger-btn" id="btnResetSave" style="margin-top:8px;">🗑 Reiniciar partida</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tabGame"><span>🗺️</span><small>Juego</small></button>
+    <button class="nav-btn" data-tab="tabTeam"><span>⚔️</span><small>Equipo</small></button>
+    <button class="nav-btn" data-tab="tabRegions"><span>🌍</span><small>Regiones</small></button>
+    <button class="nav-btn" data-tab="tabDex"><span>📖</span><small>Pokédex</small></button>
+    <button class="nav-btn" data-tab="tabShop"><span>🎒</span><small>Tienda</small></button>
+  </nav>
+
+  <!-- MODAL: STARTER SELECTION -->
+  <div class="modal-backdrop" id="starterModal">
+    <div class="modal-box">
+      <h2>Elige tu primer Pokémon</h2>
+      <p class="muted">Escala de poder Nv. 1 a 200 a través de las 9 regiones. Podrás jugar en piloto automático o tomar el control manual cuando quieras.</p>
+      <div class="starter-grid">
+        <button class="starter-card" data-starter="1">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" class="pixel-sprite" alt="Bulbasaur" />
+          <strong>Bulbasaur</strong>
+          <small>Planta / Veneno</small>
+        </button>
+        <button class="starter-card" data-starter="4">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" class="pixel-sprite" alt="Charmander" />
+          <strong>Charmander</strong>
+          <small>Fuego</small>
+        </button>
+        <button class="starter-card" data-starter="7">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" class="pixel-sprite" alt="Squirtle" />
+          <strong>Squirtle</strong>
+          <small>Agua</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: OFFLINE SUMMARY -->
+  <div class="modal-backdrop" id="offlineModal">
+    <div class="modal-box">
+      <h2>🌙 Mientras no estabas...</h2>
+      <div id="offlineSummaryBody" class="offline-body"></div>
+      <button class="act-btn primary-btn" id="btnCloseOffline" style="width:100%; margin-top:12px;">¡Genial, seguir jugando!</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

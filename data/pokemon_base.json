@@ -1,0 +1,3160 @@
+{
+  "1": {
+    "id": 1,
+    "name": "Bulbasaur",
+    "types": [
+      "Planta",
+      "Veneno"
+    ],
+    "stats": {
+      "hp": 45,
+      "atk": 49,
+      "def": 49,
+      "spa": 65,
+      "spd": 65,
+      "spe": 45
+    },
+    "catchRate": 45,
+    "baseXp": 64,
+    "evo": {
+      "level": 16,
+      "to": 2
+    },
+    "moves": [
+      {
+        "name": "Placaje",
+        "type": "Normal",
+        "power": 40
+      },
+      {
+        "name": "Látigo Cepa",
+        "type": "Planta",
+        "power": 45
+      }
+    ]
+  },
+  "2": {
+    "id": 2,
+    "name": "Ivysaur",
+    "types": [
+      "Planta",
+      "Veneno"
+    ],
+    "stats": {
+      "hp": 60,
+      "atk": 62,
+      "def": 63,
+      "spa": 80,
+      "spd": 80,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseXp": 142,
+    "evo": {
+      "level": 36,
+      "to": 3
+    },
+    "moves": [
+      {
+        "name": "Hoja Afilada",
+        "type": "Planta",
+        "power": 55
+      },
+      {
+        "name": "Bomba Lodo",
+        "type": "Veneno",
+        "power": 75
+      }
+    ]
+  },
+  "3": {
+    "id": 3,
+    "name": "Venusaur",
+    "types": [
+      "Planta",
+      "Veneno"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 82,
+      "def": 83,
+      "spa": 100,
+      "spd": 100,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseXp": 236,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Rayo Solar",
+        "type": "Planta",
+        "power": 110
+      },
+      {
+        "name": "Bomba Lodo",
+        "type": "Veneno",
+        "power": 90
+      }
+    ]
+  },
+  "4": {
+    "id": 4,
+    "name": "Charmander",
+    "types": [
+      "Fuego"
+    ],
+    "stats": {
+      "hp": 39,
+      "atk": 52,
+      "def": 43,
+      "spa": 60,
+      "spd": 50,
+      "spe": 65
+    },
+    "catchRate": 45,
+    "baseXp": 62,
+    "evo": {
+      "level": 16,
+      "to": 5
+    },
+    "moves": [
+      {
+        "name": "Arañazo",
+        "type": "Normal",
+        "power": 40
+      },
+      {
+        "name": "Ascuas",
+        "type": "Fuego",
+        "power": 45
+      }
+    ]
+  },
+  "5": {
+    "id": 5,
+    "name": "Charmeleon",
+    "types": [
+      "Fuego"
+    ],
+    "stats": {
+      "hp": 58,
+      "atk": 64,
+      "def": 58,
+      "spa": 80,
+      "spd": 65,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseXp": 142,
+    "evo": {
+      "level": 36,
+      "to": 6
+    },
+    "moves": [
+      {
+        "name": "Colmillo Ígneo",
+        "type": "Fuego",
+        "power": 65
+      },
+      {
+        "name": "Garra Dragón",
+        "type": "Dragón",
+        "power": 75
+      }
+    ]
+  },
+  "6": {
+    "id": 6,
+    "name": "Charizard",
+    "types": [
+      "Fuego",
+      "Volador"
+    ],
+    "stats": {
+      "hp": 78,
+      "atk": 84,
+      "def": 78,
+      "spa": 109,
+      "spd": 85,
+      "spe": 100
+    },
+    "catchRate": 45,
+    "baseXp": 240,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Lanzallamas",
+        "type": "Fuego",
+        "power": 95
+      },
+      {
+        "name": "Tajo Aéreo",
+        "type": "Volador",
+        "power": 80
+      }
+    ]
+  },
+  "7": {
+    "id": 7,
+    "name": "Squirtle",
+    "types": [
+      "Agua"
+    ],
+    "stats": {
+      "hp": 44,
+      "atk": 48,
+      "def": 65,
+      "spa": 50,
+      "spd": 64,
+      "spe": 43
+    },
+    "catchRate": 45,
+    "baseXp": 63,
+    "evo": {
+      "level": 16,
+      "to": 8
+    },
+    "moves": [
+      {
+        "name": "Placaje",
+        "type": "Normal",
+        "power": 40
+      },
+      {
+        "name": "Pistola Agua",
+        "type": "Agua",
+        "power": 45
+      }
+    ]
+  },
+  "8": {
+    "id": 8,
+    "name": "Wartortle",
+    "types": [
+      "Agua"
+    ],
+    "stats": {
+      "hp": 59,
+      "atk": 63,
+      "def": 80,
+      "spa": 65,
+      "spd": 80,
+      "spe": 58
+    },
+    "catchRate": 45,
+    "baseXp": 142,
+    "evo": {
+      "level": 36,
+      "to": 9
+    },
+    "moves": [
+      {
+        "name": "Hidropulso",
+        "type": "Agua",
+        "power": 65
+      },
+      {
+        "name": "Mordisco",
+        "type": "Siniestro",
+        "power": 60
+      }
+    ]
+  },
+  "9": {
+    "id": 9,
+    "name": "Blastoise",
+    "types": [
+      "Agua"
+    ],
+    "stats": {
+      "hp": 79,
+      "atk": 83,
+      "def": 100,
+      "spa": 85,
+      "spd": 105,
+      "spe": 78
+    },
+    "catchRate": 45,
+    "baseXp": 239,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Hidrobomba",
+        "type": "Agua",
+        "power": 110
+      },
+      {
+        "name": "Rayo Hielo",
+        "type": "Hielo",
+        "power": 90
+      }
+    ]
+  },
+  "10": {
+    "id": 10,
+    "name": "Caterpie",
+    "types": [
+      "Bicho"
+    ],
+    "stats": {
+      "hp": 45,
+      "atk": 30,
+      "def": 35,
+      "spa": 20,
+      "spd": 20,
+      "spe": 45
+    },
+    "catchRate": 255,
+    "baseXp": 39,
+    "evo": {
+      "level": 10,
+      "to": 12
+    },
+    "moves": [
+      {
+        "name": "Placaje",
+        "type": "Normal",
+        "power": 35
+      },
+      {
+        "name": "Picadura",
+        "type": "Bicho",
+        "power": 45
+      }
+    ]
+  },
+  "12": {
+    "id": 12,
+    "name": "Butterfree",
+    "types": [
+      "Bicho",
+      "Volador"
+    ],
+    "stats": {
+      "hp": 60,
+      "atk": 45,
+      "def": 50,
+      "spa": 90,
+      "spd": 80,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseXp": 178,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Zumbido",
+        "type": "Bicho",
+        "power": 85
+      },
+      {
+        "name": "Psicorrayo",
+        "type": "Psíquico",
+        "power": 65
+      }
+    ]
+  },
+  "16": {
+    "id": 16,
+    "name": "Pidgey",
+    "types": [
+      "Normal",
+      "Volador"
+    ],
+    "stats": {
+      "hp": 40,
+      "atk": 45,
+      "def": 40,
+      "spa": 35,
+      "spd": 35,
+      "spe": 56
+    },
+    "catchRate": 255,
+    "baseXp": 50,
+    "evo": {
+      "level": 18,
+      "to": 17
+    },
+    "moves": [
+      {
+        "name": "Placaje",
+        "type": "Normal",
+        "power": 40
+      },
+      {
+        "name": "Tornado",
+        "type": "Volador",
+        "power": 45
+      }
+    ]
+  },
+  "17": {
+    "id": 17,
+    "name": "Pidgeotto",
+    "types": [
+      "Normal",
+      "Volador"
+    ],
+    "stats": {
+      "hp": 63,
+      "atk": 60,
+      "def": 55,
+      "spa": 50,
+      "spd": 50,
+      "spe": 71
+    },
+    "catchRate": 120,
+    "baseXp": 122,
+    "evo": {
+      "level": 36,
+      "to": 18
+    },
+    "moves": [
+      {
+        "name": "Ataque Ala",
+        "type": "Volador",
+        "power": 60
+      },
+      {
+        "name": "Ataque Rápido",
+        "type": "Normal",
+        "power": 45
+      }
+    ]
+  },
+  "18": {
+    "id": 18,
+    "name": "Pidgeot",
+    "types": [
+      "Normal",
+      "Volador"
+    ],
+    "stats": {
+      "hp": 83,
+      "atk": 80,
+      "def": 75,
+      "spa": 70,
+      "spd": 70,
+      "spe": 101
+    },
+    "catchRate": 45,
+    "baseXp": 216,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Vendaval",
+        "type": "Volador",
+        "power": 105
+      },
+      {
+        "name": "Hiperrayo",
+        "type": "Normal",
+        "power": 110
+      }
+    ]
+  },
+  "19": {
+    "id": 19,
+    "name": "Rattata",
+    "types": [
+      "Normal"
+    ],
+    "stats": {
+      "hp": 30,
+      "atk": 56,
+      "def": 35,
+      "spa": 25,
+      "spd": 35,
+      "spe": 72
+    },
+    "catchRate": 255,
+    "baseXp": 51,
+    "evo": {
+      "level": 20,
+      "to": 20
+    },
+    "moves": [
+      {
+        "name": "Placaje",
+        "type": "Normal",
+        "power": 40
+      },
+      {
+        "name": "Mordisco",
+        "type": "Siniestro",
+        "power": 55
+      }
+    ]
+  },
+  "20": {
+    "id": 20,
+    "name": "Raticate",
+    "types": [
+      "Normal"
+    ],
+    "stats": {
+      "hp": 55,
+      "atk": 81,
+      "def": 60,
+      "spa": 50,
+      "spd": 70,
+      "spe": 97
+    },
+    "catchRate": 127,
+    "baseXp": 145,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Hipercolmillo",
+        "type": "Normal",
+        "power": 80
+      },
+      {
+        "name": "Triturar",
+        "type": "Siniestro",
+        "power": 80
+      }
+    ]
+  },
+  "25": {
+    "id": 25,
+    "name": "Pikachu",
+    "types": [
+      "Eléctrico"
+    ],
+    "stats": {
+      "hp": 35,
+      "atk": 55,
+      "def": 40,
+      "spa": 50,
+      "spd": 50,
+      "spe": 90
+    },
+    "catchRate": 190,
+    "baseXp": 112,
+    "evo": {
+      "level": 30,
+      "to": 26
+    },
+    "moves": [
+      {
+        "name": "Impactrueno",
+        "type": "Eléctrico",
+        "power": 50
+      },
+      {
+        "name": "Ataque Rápido",
+        "type": "Normal",
+        "power": 45
+      }
+    ]
+  },
+  "26": {
+    "id": 26,
+    "name": "Raichu",
+    "types": [
+      "Eléctrico"
+    ],
+    "stats": {
+      "hp": 60,
+      "atk": 90,
+      "def": 55,
+      "spa": 90,
+      "spd": 80,
+      "spe": 110
+    },
+    "catchRate": 75,
+    "baseXp": 218,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Rayo",
+        "type": "Eléctrico",
+        "power": 95
+      },
+      {
+        "name": "Onda Certera",
+        "type": "Lucha",
+        "power": 95
+      }
+    ]
+  },
+  "58": {
+    "id": 58,
+    "name": "Growlithe",
+    "types": [
+      "Fuego"
+    ],
+    "stats": {
+      "hp": 55,
+      "atk": 70,
+      "def": 45,
+      "spa": 70,
+      "spd": 50,
+      "spe": 60
+    },
+    "catchRate": 190,
+    "baseXp": 70,
+    "evo": {
+      "level": 32,
+      "to": 59
+    },
+    "moves": [
+      {
+        "name": "Ascuas",
+        "type": "Fuego",
+        "power": 45
+      },
+      {
+        "name": "Mordisco",
+        "type": "Siniestro",
+        "power": 60
+      }
+    ]
+  },
+  "59": {
+    "id": 59,
+    "name": "Arcanine",
+    "types": [
+      "Fuego"
+    ],
+    "stats": {
+      "hp": 90,
+      "atk": 110,
+      "def": 80,
+      "spa": 100,
+      "spd": 80,
+      "spe": 95
+    },
+    "catchRate": 75,
+    "baseXp": 194,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Envite Ígneo",
+        "type": "Fuego",
+        "power": 110
+      },
+      {
+        "name": "Velocidad Extrema",
+        "type": "Normal",
+        "power": 80
+      }
+    ]
+  },
+  "63": {
+    "id": 63,
+    "name": "Abra",
+    "types": [
+      "Psíquico"
+    ],
+    "stats": {
+      "hp": 25,
+      "atk": 20,
+      "def": 15,
+      "spa": 105,
+      "spd": 55,
+      "spe": 90
+    },
+    "catchRate": 200,
+    "baseXp": 62,
+    "evo": {
+      "level": 18,
+      "to": 64
+    },
+    "moves": [
+      {
+        "name": "Confusión",
+        "type": "Psíquico",
+        "power": 50
+      }
+    ]
+  },
+  "64": {
+    "id": 64,
+    "name": "Kadabra",
+    "types": [
+      "Psíquico"
+    ],
+    "stats": {
+      "hp": 40,
+      "atk": 35,
+      "def": 30,
+      "spa": 120,
+      "spd": 70,
+      "spe": 105
+    },
+    "catchRate": 100,
+    "baseXp": 140,
+    "evo": {
+      "level": 38,
+      "to": 65
+    },
+    "moves": [
+      {
+        "name": "Psicorrayo",
+        "type": "Psíquico",
+        "power": 65
+      },
+      {
+        "name": "Bola Sombra",
+        "type": "Fantasma",
+        "power": 80
+      }
+    ]
+  },
+  "65": {
+    "id": 65,
+    "name": "Alakazam",
+    "types": [
+      "Psíquico"
+    ],
+    "stats": {
+      "hp": 55,
+      "atk": 50,
+      "def": 45,
+      "spa": 135,
+      "spd": 95,
+      "spe": 120
+    },
+    "catchRate": 50,
+    "baseXp": 225,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Psíquico",
+        "type": "Psíquico",
+        "power": 95
+      },
+      {
+        "name": "Brillo Mágico",
+        "type": "Hada",
+        "power": 80
+      }
+    ]
+  },
+  "74": {
+    "id": 74,
+    "name": "Geodude",
+    "types": [
+      "Roca",
+      "Tierra"
+    ],
+    "stats": {
+      "hp": 40,
+      "atk": 80,
+      "def": 100,
+      "spa": 30,
+      "spd": 30,
+      "spe": 20
+    },
+    "catchRate": 255,
+    "baseXp": 60,
+    "evo": {
+      "level": 25,
+      "to": 76
+    },
+    "moves": [
+      {
+        "name": "Lanzarrocas",
+        "type": "Roca",
+        "power": 50
+      },
+      {
+        "name": "Magnitud",
+        "type": "Tierra",
+        "power": 65
+      }
+    ]
+  },
+  "76": {
+    "id": 76,
+    "name": "Golem",
+    "types": [
+      "Roca",
+      "Tierra"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 120,
+      "def": 130,
+      "spa": 55,
+      "spd": 65,
+      "spe": 45
+    },
+    "catchRate": 45,
+    "baseXp": 223,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Terremoto",
+        "type": "Tierra",
+        "power": 100
+      },
+      {
+        "name": "Roca Afilada",
+        "type": "Roca",
+        "power": 100
+      }
+    ]
+  },
+  "92": {
+    "id": 92,
+    "name": "Gastly",
+    "types": [
+      "Fantasma",
+      "Veneno"
+    ],
+    "stats": {
+      "hp": 30,
+      "atk": 35,
+      "def": 30,
+      "spa": 100,
+      "spd": 35,
+      "spe": 80
+    },
+    "catchRate": 190,
+    "baseXp": 62,
+    "evo": {
+      "level": 25,
+      "to": 94
+    },
+    "moves": [
+      {
+        "name": "Lengüetazo",
+        "type": "Fantasma",
+        "power": 40
+      },
+      {
+        "name": "Tinieblas",
+        "type": "Fantasma",
+        "power": 55
+      }
+    ]
+  },
+  "94": {
+    "id": 94,
+    "name": "Gengar",
+    "types": [
+      "Fantasma",
+      "Veneno"
+    ],
+    "stats": {
+      "hp": 60,
+      "atk": 65,
+      "def": 60,
+      "spa": 130,
+      "spd": 75,
+      "spe": 110
+    },
+    "catchRate": 45,
+    "baseXp": 225,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Bola Sombra",
+        "type": "Fantasma",
+        "power": 85
+      },
+      {
+        "name": "Bomba Lodo",
+        "type": "Veneno",
+        "power": 90
+      }
+    ]
+  },
+  "95": {
+    "id": 95,
+    "name": "Onix",
+    "types": [
+      "Roca",
+      "Tierra"
+    ],
+    "stats": {
+      "hp": 35,
+      "atk": 45,
+      "def": 160,
+      "spa": 30,
+      "spd": 45,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseXp": 77,
+    "evo": {
+      "level": 40,
+      "to": 208
+    },
+    "moves": [
+      {
+        "name": "Lanzarrocas",
+        "type": "Roca",
+        "power": 55
+      },
+      {
+        "name": "Excavar",
+        "type": "Tierra",
+        "power": 75
+      }
+    ]
+  },
+  "129": {
+    "id": 129,
+    "name": "Magikarp",
+    "types": [
+      "Agua"
+    ],
+    "stats": {
+      "hp": 20,
+      "atk": 10,
+      "def": 55,
+      "spa": 15,
+      "spd": 20,
+      "spe": 80
+    },
+    "catchRate": 255,
+    "baseXp": 40,
+    "evo": {
+      "level": 20,
+      "to": 130
+    },
+    "moves": [
+      {
+        "name": "Placaje",
+        "type": "Normal",
+        "power": 30
+      }
+    ]
+  },
+  "130": {
+    "id": 130,
+    "name": "Gyarados",
+    "types": [
+      "Agua",
+      "Volador"
+    ],
+    "stats": {
+      "hp": 95,
+      "atk": 125,
+      "def": 79,
+      "spa": 60,
+      "spd": 100,
+      "spe": 81
+    },
+    "catchRate": 45,
+    "baseXp": 189,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Cascada",
+        "type": "Agua",
+        "power": 85
+      },
+      {
+        "name": "Triturar",
+        "type": "Siniestro",
+        "power": 80
+      }
+    ]
+  },
+  "133": {
+    "id": 133,
+    "name": "Eevee",
+    "types": [
+      "Normal"
+    ],
+    "stats": {
+      "hp": 55,
+      "atk": 55,
+      "def": 50,
+      "spa": 45,
+      "spd": 65,
+      "spe": 55
+    },
+    "catchRate": 45,
+    "baseXp": 65,
+    "evo": {
+      "level": 28,
+      "to": 197
+    },
+    "moves": [
+      {
+        "name": "Placaje",
+        "type": "Normal",
+        "power": 45
+      },
+      {
+        "name": "Ataque Rápido",
+        "type": "Normal",
+        "power": 45
+      }
+    ]
+  },
+  "143": {
+    "id": 143,
+    "name": "Snorlax",
+    "types": [
+      "Normal"
+    ],
+    "stats": {
+      "hp": 160,
+      "atk": 110,
+      "def": 65,
+      "spa": 65,
+      "spd": 110,
+      "spe": 30
+    },
+    "catchRate": 25,
+    "baseXp": 189,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Golpe Cuerpo",
+        "type": "Normal",
+        "power": 85
+      },
+      {
+        "name": "Triturar",
+        "type": "Siniestro",
+        "power": 80
+      }
+    ]
+  },
+  "147": {
+    "id": 147,
+    "name": "Dratini",
+    "types": [
+      "Dragón"
+    ],
+    "stats": {
+      "hp": 41,
+      "atk": 64,
+      "def": 45,
+      "spa": 50,
+      "spd": 50,
+      "spe": 50
+    },
+    "catchRate": 45,
+    "baseXp": 60,
+    "evo": {
+      "level": 35,
+      "to": 148
+    },
+    "moves": [
+      {
+        "name": "Ciclón",
+        "type": "Dragón",
+        "power": 45
+      },
+      {
+        "name": "Acua Cola",
+        "type": "Agua",
+        "power": 70
+      }
+    ]
+  },
+  "148": {
+    "id": 148,
+    "name": "Dragonair",
+    "types": [
+      "Dragón"
+    ],
+    "stats": {
+      "hp": 61,
+      "atk": 84,
+      "def": 65,
+      "spa": 70,
+      "spd": 70,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseXp": 147,
+    "evo": {
+      "level": 60,
+      "to": 149
+    },
+    "moves": [
+      {
+        "name": "Pulso Dragón",
+        "type": "Dragón",
+        "power": 85
+      },
+      {
+        "name": "Rayo Hielo",
+        "type": "Hielo",
+        "power": 85
+      }
+    ]
+  },
+  "149": {
+    "id": 149,
+    "name": "Dragonite",
+    "types": [
+      "Dragón",
+      "Volador"
+    ],
+    "stats": {
+      "hp": 91,
+      "atk": 134,
+      "def": 95,
+      "spa": 100,
+      "spd": 100,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseXp": 270,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Enfado",
+        "type": "Dragón",
+        "power": 115
+      },
+      {
+        "name": "Vendaval",
+        "type": "Volador",
+        "power": 105
+      }
+    ]
+  },
+  "150": {
+    "id": 150,
+    "name": "Mewtwo",
+    "types": [
+      "Psíquico"
+    ],
+    "stats": {
+      "hp": 106,
+      "atk": 110,
+      "def": 90,
+      "spa": 154,
+      "spd": 90,
+      "spe": 130
+    },
+    "catchRate": 3,
+    "baseXp": 306,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Onda Mental",
+        "type": "Psíquico",
+        "power": 105
+      },
+      {
+        "name": "Esfera Aural",
+        "type": "Lucha",
+        "power": 85
+      }
+    ]
+  },
+  "152": {
+    "id": 152,
+    "name": "Chikorita",
+    "types": [
+      "Planta"
+    ],
+    "stats": {
+      "hp": 45,
+      "atk": 49,
+      "def": 65,
+      "spa": 49,
+      "spd": 65,
+      "spe": 45
+    },
+    "catchRate": 45,
+    "baseXp": 64,
+    "evo": {
+      "level": 32,
+      "to": 154
+    },
+    "moves": [
+      {
+        "name": "Hoja Afilada",
+        "type": "Planta",
+        "power": 55
+      },
+      {
+        "name": "Golpe Cuerpo",
+        "type": "Normal",
+        "power": 75
+      }
+    ]
+  },
+  "154": {
+    "id": 154,
+    "name": "Meganium",
+    "types": [
+      "Planta"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 82,
+      "def": 100,
+      "spa": 83,
+      "spd": 100,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseXp": 236,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Energibola",
+        "type": "Planta",
+        "power": 90
+      },
+      {
+        "name": "Terremoto",
+        "type": "Tierra",
+        "power": 100
+      }
+    ]
+  },
+  "155": {
+    "id": 155,
+    "name": "Cyndaquil",
+    "types": [
+      "Fuego"
+    ],
+    "stats": {
+      "hp": 39,
+      "atk": 52,
+      "def": 43,
+      "spa": 60,
+      "spd": 50,
+      "spe": 65
+    },
+    "catchRate": 45,
+    "baseXp": 62,
+    "evo": {
+      "level": 32,
+      "to": 157
+    },
+    "moves": [
+      {
+        "name": "Rueda Fuego",
+        "type": "Fuego",
+        "power": 60
+      },
+      {
+        "name": "Ataque Rápido",
+        "type": "Normal",
+        "power": 45
+      }
+    ]
+  },
+  "157": {
+    "id": 157,
+    "name": "Typhlosion",
+    "types": [
+      "Fuego"
+    ],
+    "stats": {
+      "hp": 78,
+      "atk": 84,
+      "def": 78,
+      "spa": 109,
+      "spd": 85,
+      "spe": 100
+    },
+    "catchRate": 45,
+    "baseXp": 240,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Estallido",
+        "type": "Fuego",
+        "power": 115
+      },
+      {
+        "name": "Lanzallamas",
+        "type": "Fuego",
+        "power": 95
+      }
+    ]
+  },
+  "158": {
+    "id": 158,
+    "name": "Totodile",
+    "types": [
+      "Agua"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 65,
+      "def": 64,
+      "spa": 44,
+      "spd": 48,
+      "spe": 43
+    },
+    "catchRate": 45,
+    "baseXp": 63,
+    "evo": {
+      "level": 32,
+      "to": 160
+    },
+    "moves": [
+      {
+        "name": "Pistola Agua",
+        "type": "Agua",
+        "power": 45
+      },
+      {
+        "name": "Mordisco",
+        "type": "Siniestro",
+        "power": 60
+      }
+    ]
+  },
+  "160": {
+    "id": 160,
+    "name": "Feraligatr",
+    "types": [
+      "Agua"
+    ],
+    "stats": {
+      "hp": 85,
+      "atk": 105,
+      "def": 100,
+      "spa": 79,
+      "spd": 83,
+      "spe": 78
+    },
+    "catchRate": 45,
+    "baseXp": 239,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Cascada",
+        "type": "Agua",
+        "power": 85
+      },
+      {
+        "name": "Triturar",
+        "type": "Siniestro",
+        "power": 80
+      }
+    ]
+  },
+  "179": {
+    "id": 179,
+    "name": "Mareep",
+    "types": [
+      "Eléctrico"
+    ],
+    "stats": {
+      "hp": 55,
+      "atk": 40,
+      "def": 40,
+      "spa": 65,
+      "spd": 45,
+      "spe": 35
+    },
+    "catchRate": 235,
+    "baseXp": 56,
+    "evo": {
+      "level": 30,
+      "to": 181
+    },
+    "moves": [
+      {
+        "name": "Impactrueno",
+        "type": "Eléctrico",
+        "power": 50
+      },
+      {
+        "name": "Chispazo",
+        "type": "Eléctrico",
+        "power": 75
+      }
+    ]
+  },
+  "181": {
+    "id": 181,
+    "name": "Ampharos",
+    "types": [
+      "Eléctrico"
+    ],
+    "stats": {
+      "hp": 90,
+      "atk": 75,
+      "def": 85,
+      "spa": 115,
+      "spd": 90,
+      "spe": 55
+    },
+    "catchRate": 45,
+    "baseXp": 230,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Rayo",
+        "type": "Eléctrico",
+        "power": 95
+      },
+      {
+        "name": "Pulso Dragón",
+        "type": "Dragón",
+        "power": 85
+      }
+    ]
+  },
+  "197": {
+    "id": 197,
+    "name": "Umbreon",
+    "types": [
+      "Siniestro"
+    ],
+    "stats": {
+      "hp": 95,
+      "atk": 65,
+      "def": 110,
+      "spa": 60,
+      "spd": 130,
+      "spe": 65
+    },
+    "catchRate": 45,
+    "baseXp": 184,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Pulso Umbrío",
+        "type": "Siniestro",
+        "power": 85
+      },
+      {
+        "name": "Juego Sucio",
+        "type": "Siniestro",
+        "power": 90
+      }
+    ]
+  },
+  "208": {
+    "id": 208,
+    "name": "Steelix",
+    "types": [
+      "Acero",
+      "Tierra"
+    ],
+    "stats": {
+      "hp": 75,
+      "atk": 85,
+      "def": 200,
+      "spa": 55,
+      "spd": 65,
+      "spe": 30
+    },
+    "catchRate": 25,
+    "baseXp": 179,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Cola Férrea",
+        "type": "Acero",
+        "power": 95
+      },
+      {
+        "name": "Terremoto",
+        "type": "Tierra",
+        "power": 100
+      }
+    ]
+  },
+  "212": {
+    "id": 212,
+    "name": "Scizor",
+    "types": [
+      "Bicho",
+      "Acero"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 130,
+      "def": 100,
+      "spa": 55,
+      "spd": 80,
+      "spe": 65
+    },
+    "catchRate": 25,
+    "baseXp": 175,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Puño Bala",
+        "type": "Acero",
+        "power": 65
+      },
+      {
+        "name": "Tijera X",
+        "type": "Bicho",
+        "power": 85
+      }
+    ]
+  },
+  "246": {
+    "id": 246,
+    "name": "Larvitar",
+    "types": [
+      "Roca",
+      "Tierra"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 64,
+      "def": 50,
+      "spa": 45,
+      "spd": 50,
+      "spe": 41
+    },
+    "catchRate": 45,
+    "baseXp": 60,
+    "evo": {
+      "level": 55,
+      "to": 248
+    },
+    "moves": [
+      {
+        "name": "Avalancha",
+        "type": "Roca",
+        "power": 75
+      },
+      {
+        "name": "Terremoto",
+        "type": "Tierra",
+        "power": 95
+      }
+    ]
+  },
+  "248": {
+    "id": 248,
+    "name": "Tyranitar",
+    "types": [
+      "Roca",
+      "Siniestro"
+    ],
+    "stats": {
+      "hp": 100,
+      "atk": 134,
+      "def": 110,
+      "spa": 95,
+      "spd": 100,
+      "spe": 61
+    },
+    "catchRate": 45,
+    "baseXp": 270,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Roca Afilada",
+        "type": "Roca",
+        "power": 100
+      },
+      {
+        "name": "Triturar",
+        "type": "Siniestro",
+        "power": 85
+      }
+    ]
+  },
+  "249": {
+    "id": 249,
+    "name": "Lugia",
+    "types": [
+      "Psíquico",
+      "Volador"
+    ],
+    "stats": {
+      "hp": 106,
+      "atk": 90,
+      "def": 130,
+      "spa": 90,
+      "spd": 154,
+      "spe": 110
+    },
+    "catchRate": 3,
+    "baseXp": 306,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Aerochorro",
+        "type": "Volador",
+        "power": 100
+      },
+      {
+        "name": "Psíquico",
+        "type": "Psíquico",
+        "power": 90
+      }
+    ]
+  },
+  "254": {
+    "id": 254,
+    "name": "Sceptile",
+    "types": [
+      "Planta"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 85,
+      "def": 65,
+      "spa": 105,
+      "spd": 85,
+      "spe": 120
+    },
+    "catchRate": 45,
+    "baseXp": 239,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Hoja Aguda",
+        "type": "Planta",
+        "power": 90
+      },
+      {
+        "name": "Pulso Dragón",
+        "type": "Dragón",
+        "power": 85
+      }
+    ]
+  },
+  "257": {
+    "id": 257,
+    "name": "Blaziken",
+    "types": [
+      "Fuego",
+      "Lucha"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 120,
+      "def": 70,
+      "spa": 110,
+      "spd": 70,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseXp": 239,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Patada Ígnea",
+        "type": "Fuego",
+        "power": 90
+      },
+      {
+        "name": "A Bocajarro",
+        "type": "Lucha",
+        "power": 110
+      }
+    ]
+  },
+  "260": {
+    "id": 260,
+    "name": "Swampert",
+    "types": [
+      "Agua",
+      "Tierra"
+    ],
+    "stats": {
+      "hp": 100,
+      "atk": 110,
+      "def": 90,
+      "spa": 85,
+      "spd": 90,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseXp": 241,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Terremoto",
+        "type": "Tierra",
+        "power": 100
+      },
+      {
+        "name": "Agua Lodosa",
+        "type": "Agua",
+        "power": 90
+      }
+    ]
+  },
+  "282": {
+    "id": 282,
+    "name": "Gardevoir",
+    "types": [
+      "Psíquico",
+      "Hada"
+    ],
+    "stats": {
+      "hp": 68,
+      "atk": 65,
+      "def": 65,
+      "spa": 125,
+      "spd": 115,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseXp": 233,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Fuerza Lunar",
+        "type": "Hada",
+        "power": 95
+      },
+      {
+        "name": "Psíquico",
+        "type": "Psíquico",
+        "power": 90
+      }
+    ]
+  },
+  "306": {
+    "id": 306,
+    "name": "Aggron",
+    "types": [
+      "Acero",
+      "Roca"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 110,
+      "def": 180,
+      "spa": 60,
+      "spd": 60,
+      "spe": 50
+    },
+    "catchRate": 45,
+    "baseXp": 239,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Cabeza de Hierro",
+        "type": "Acero",
+        "power": 85
+      },
+      {
+        "name": "Roca Afilada",
+        "type": "Roca",
+        "power": 100
+      }
+    ]
+  },
+  "330": {
+    "id": 330,
+    "name": "Flygon",
+    "types": [
+      "Tierra",
+      "Dragón"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 100,
+      "def": 80,
+      "spa": 80,
+      "spd": 80,
+      "spe": 100
+    },
+    "catchRate": 45,
+    "baseXp": 234,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Terremoto",
+        "type": "Tierra",
+        "power": 100
+      },
+      {
+        "name": "Garra Dragón",
+        "type": "Dragón",
+        "power": 85
+      }
+    ]
+  },
+  "373": {
+    "id": 373,
+    "name": "Salamence",
+    "types": [
+      "Dragón",
+      "Volador"
+    ],
+    "stats": {
+      "hp": 95,
+      "atk": 135,
+      "def": 80,
+      "spa": 110,
+      "spd": 80,
+      "spe": 100
+    },
+    "catchRate": 45,
+    "baseXp": 270,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Garra Dragón",
+        "type": "Dragón",
+        "power": 85
+      },
+      {
+        "name": "Vuelo",
+        "type": "Volador",
+        "power": 90
+      }
+    ]
+  },
+  "376": {
+    "id": 376,
+    "name": "Metagross",
+    "types": [
+      "Acero",
+      "Psíquico"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 135,
+      "def": 130,
+      "spa": 95,
+      "spd": 90,
+      "spe": 70
+    },
+    "catchRate": 3,
+    "baseXp": 270,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Puño Meteoro",
+        "type": "Acero",
+        "power": 95
+      },
+      {
+        "name": "Cabezazo Zen",
+        "type": "Psíquico",
+        "power": 85
+      }
+    ]
+  },
+  "384": {
+    "id": 384,
+    "name": "Rayquaza",
+    "types": [
+      "Dragón",
+      "Volador"
+    ],
+    "stats": {
+      "hp": 105,
+      "atk": 150,
+      "def": 90,
+      "spa": 150,
+      "spd": 90,
+      "spe": 95
+    },
+    "catchRate": 3,
+    "baseXp": 306,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Ascenso Draco",
+        "type": "Volador",
+        "power": 120
+      },
+      {
+        "name": "Enfado",
+        "type": "Dragón",
+        "power": 115
+      }
+    ]
+  },
+  "389": {
+    "id": 389,
+    "name": "Torterra",
+    "types": [
+      "Planta",
+      "Tierra"
+    ],
+    "stats": {
+      "hp": 95,
+      "atk": 109,
+      "def": 105,
+      "spa": 75,
+      "spd": 85,
+      "spe": 56
+    },
+    "catchRate": 45,
+    "baseXp": 236,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Mazazo",
+        "type": "Planta",
+        "power": 110
+      },
+      {
+        "name": "Terremoto",
+        "type": "Tierra",
+        "power": 100
+      }
+    ]
+  },
+  "392": {
+    "id": 392,
+    "name": "Infernape",
+    "types": [
+      "Fuego",
+      "Lucha"
+    ],
+    "stats": {
+      "hp": 76,
+      "atk": 104,
+      "def": 71,
+      "spa": 104,
+      "spd": 71,
+      "spe": 108
+    },
+    "catchRate": 45,
+    "baseXp": 240,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Envite Ígneo",
+        "type": "Fuego",
+        "power": 110
+      },
+      {
+        "name": "A Bocajarro",
+        "type": "Lucha",
+        "power": 110
+      }
+    ]
+  },
+  "395": {
+    "id": 395,
+    "name": "Empoleon",
+    "types": [
+      "Agua",
+      "Acero"
+    ],
+    "stats": {
+      "hp": 84,
+      "atk": 86,
+      "def": 88,
+      "spa": 111,
+      "spd": 101,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseXp": 239,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Foco Resplandor",
+        "type": "Acero",
+        "power": 85
+      },
+      {
+        "name": "Hidrobomba",
+        "type": "Agua",
+        "power": 110
+      }
+    ]
+  },
+  "405": {
+    "id": 405,
+    "name": "Luxray",
+    "types": [
+      "Eléctrico"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 120,
+      "def": 79,
+      "spa": 95,
+      "spd": 79,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseXp": 235,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Voltio Cruel",
+        "type": "Eléctrico",
+        "power": 90
+      },
+      {
+        "name": "Triturar",
+        "type": "Siniestro",
+        "power": 80
+      }
+    ]
+  },
+  "445": {
+    "id": 445,
+    "name": "Garchomp",
+    "types": [
+      "Dragón",
+      "Tierra"
+    ],
+    "stats": {
+      "hp": 108,
+      "atk": 130,
+      "def": 95,
+      "spa": 80,
+      "spd": 85,
+      "spe": 102
+    },
+    "catchRate": 45,
+    "baseXp": 270,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Terremoto",
+        "type": "Tierra",
+        "power": 100
+      },
+      {
+        "name": "Garra Dragón",
+        "type": "Dragón",
+        "power": 85
+      }
+    ]
+  },
+  "448": {
+    "id": 448,
+    "name": "Lucario",
+    "types": [
+      "Lucha",
+      "Acero"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 110,
+      "def": 70,
+      "spa": 115,
+      "spd": 70,
+      "spe": 90
+    },
+    "catchRate": 45,
+    "baseXp": 184,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Esfera Aural",
+        "type": "Lucha",
+        "power": 85
+      },
+      {
+        "name": "Foco Resplandor",
+        "type": "Acero",
+        "power": 85
+      }
+    ]
+  },
+  "461": {
+    "id": 461,
+    "name": "Weavile",
+    "types": [
+      "Siniestro",
+      "Hielo"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 120,
+      "def": 65,
+      "spa": 45,
+      "spd": 85,
+      "spe": 125
+    },
+    "catchRate": 45,
+    "baseXp": 179,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Chuzos",
+        "type": "Hielo",
+        "power": 85
+      },
+      {
+        "name": "Tajo Umbrío",
+        "type": "Siniestro",
+        "power": 75
+      }
+    ]
+  },
+  "483": {
+    "id": 483,
+    "name": "Dialga",
+    "types": [
+      "Acero",
+      "Dragón"
+    ],
+    "stats": {
+      "hp": 100,
+      "atk": 120,
+      "def": 120,
+      "spa": 150,
+      "spd": 100,
+      "spe": 90
+    },
+    "catchRate": 3,
+    "baseXp": 306,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Distorsión",
+        "type": "Dragón",
+        "power": 130
+      },
+      {
+        "name": "Foco Resplandor",
+        "type": "Acero",
+        "power": 85
+      }
+    ]
+  },
+  "497": {
+    "id": 497,
+    "name": "Serperior",
+    "types": [
+      "Planta"
+    ],
+    "stats": {
+      "hp": 75,
+      "atk": 75,
+      "def": 95,
+      "spa": 75,
+      "spd": 95,
+      "spe": 113
+    },
+    "catchRate": 45,
+    "baseXp": 238,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Lluevehojas",
+        "type": "Planta",
+        "power": 120
+      },
+      {
+        "name": "Pulso Dragón",
+        "type": "Dragón",
+        "power": 85
+      }
+    ]
+  },
+  "530": {
+    "id": 530,
+    "name": "Excadrill",
+    "types": [
+      "Tierra",
+      "Acero"
+    ],
+    "stats": {
+      "hp": 110,
+      "atk": 135,
+      "def": 60,
+      "spa": 50,
+      "spd": 65,
+      "spe": 88
+    },
+    "catchRate": 60,
+    "baseXp": 178,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Terremoto",
+        "type": "Tierra",
+        "power": 100
+      },
+      {
+        "name": "Cabeza de Hierro",
+        "type": "Acero",
+        "power": 85
+      }
+    ]
+  },
+  "553": {
+    "id": 553,
+    "name": "Krookodile",
+    "types": [
+      "Tierra",
+      "Siniestro"
+    ],
+    "stats": {
+      "hp": 95,
+      "atk": 117,
+      "def": 80,
+      "spa": 65,
+      "spd": 70,
+      "spe": 92
+    },
+    "catchRate": 45,
+    "baseXp": 234,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Terremoto",
+        "type": "Tierra",
+        "power": 100
+      },
+      {
+        "name": "Triturar",
+        "type": "Siniestro",
+        "power": 85
+      }
+    ]
+  },
+  "571": {
+    "id": 571,
+    "name": "Zoroark",
+    "types": [
+      "Siniestro"
+    ],
+    "stats": {
+      "hp": 60,
+      "atk": 105,
+      "def": 60,
+      "spa": 120,
+      "spd": 60,
+      "spe": 105
+    },
+    "catchRate": 45,
+    "baseXp": 179,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Pulso Noche",
+        "type": "Siniestro",
+        "power": 90
+      },
+      {
+        "name": "Lanzallamas",
+        "type": "Fuego",
+        "power": 90
+      }
+    ]
+  },
+  "609": {
+    "id": 609,
+    "name": "Chandelure",
+    "types": [
+      "Fantasma",
+      "Fuego"
+    ],
+    "stats": {
+      "hp": 60,
+      "atk": 55,
+      "def": 90,
+      "spa": 145,
+      "spd": 90,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseXp": 234,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Bola Sombra",
+        "type": "Fantasma",
+        "power": 85
+      },
+      {
+        "name": "Llamarada",
+        "type": "Fuego",
+        "power": 110
+      }
+    ]
+  },
+  "612": {
+    "id": 612,
+    "name": "Haxorus",
+    "types": [
+      "Dragón"
+    ],
+    "stats": {
+      "hp": 76,
+      "atk": 147,
+      "def": 90,
+      "spa": 60,
+      "spd": 70,
+      "spe": 97
+    },
+    "catchRate": 45,
+    "baseXp": 243,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Enfado",
+        "type": "Dragón",
+        "power": 115
+      },
+      {
+        "name": "Terremoto",
+        "type": "Tierra",
+        "power": 100
+      }
+    ]
+  },
+  "635": {
+    "id": 635,
+    "name": "Hydreigon",
+    "types": [
+      "Siniestro",
+      "Dragón"
+    ],
+    "stats": {
+      "hp": 92,
+      "atk": 105,
+      "def": 90,
+      "spa": 125,
+      "spd": 90,
+      "spe": 98
+    },
+    "catchRate": 45,
+    "baseXp": 270,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Pulso Umbrío",
+        "type": "Siniestro",
+        "power": 85
+      },
+      {
+        "name": "Cometa Draco",
+        "type": "Dragón",
+        "power": 120
+      }
+    ]
+  },
+  "637": {
+    "id": 637,
+    "name": "Volcarona",
+    "types": [
+      "Bicho",
+      "Fuego"
+    ],
+    "stats": {
+      "hp": 85,
+      "atk": 60,
+      "def": 65,
+      "spa": 135,
+      "spd": 105,
+      "spe": 100
+    },
+    "catchRate": 15,
+    "baseXp": 248,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Danza Llama",
+        "type": "Fuego",
+        "power": 85
+      },
+      {
+        "name": "Zumbido",
+        "type": "Bicho",
+        "power": 90
+      }
+    ]
+  },
+  "658": {
+    "id": 658,
+    "name": "Greninja",
+    "types": [
+      "Agua",
+      "Siniestro"
+    ],
+    "stats": {
+      "hp": 72,
+      "atk": 95,
+      "def": 67,
+      "spa": 103,
+      "spd": 71,
+      "spe": 122
+    },
+    "catchRate": 45,
+    "baseXp": 239,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Hidrobomba",
+        "type": "Agua",
+        "power": 110
+      },
+      {
+        "name": "Pulso Umbrío",
+        "type": "Siniestro",
+        "power": 85
+      }
+    ]
+  },
+  "663": {
+    "id": 663,
+    "name": "Talonflame",
+    "types": [
+      "Fuego",
+      "Volador"
+    ],
+    "stats": {
+      "hp": 78,
+      "atk": 81,
+      "def": 71,
+      "spa": 74,
+      "spd": 69,
+      "spe": 126
+    },
+    "catchRate": 45,
+    "baseXp": 175,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Pájaro Osado",
+        "type": "Volador",
+        "power": 110
+      },
+      {
+        "name": "Envite Ígneo",
+        "type": "Fuego",
+        "power": 110
+      }
+    ]
+  },
+  "681": {
+    "id": 681,
+    "name": "Aegislash",
+    "types": [
+      "Acero",
+      "Fantasma"
+    ],
+    "stats": {
+      "hp": 60,
+      "atk": 140,
+      "def": 140,
+      "spa": 140,
+      "spd": 140,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseXp": 234,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Bola Sombra",
+        "type": "Fantasma",
+        "power": 85
+      },
+      {
+        "name": "Cabeza de Hierro",
+        "type": "Acero",
+        "power": 85
+      }
+    ]
+  },
+  "700": {
+    "id": 700,
+    "name": "Sylveon",
+    "types": [
+      "Hada"
+    ],
+    "stats": {
+      "hp": 95,
+      "atk": 65,
+      "def": 65,
+      "spa": 110,
+      "spd": 130,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseXp": 184,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Fuerza Lunar",
+        "type": "Hada",
+        "power": 95
+      },
+      {
+        "name": "Bola Sombra",
+        "type": "Fantasma",
+        "power": 80
+      }
+    ]
+  },
+  "706": {
+    "id": 706,
+    "name": "Goodra",
+    "types": [
+      "Dragón"
+    ],
+    "stats": {
+      "hp": 90,
+      "atk": 100,
+      "def": 70,
+      "spa": 110,
+      "spd": 150,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseXp": 270,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Pulso Dragón",
+        "type": "Dragón",
+        "power": 90
+      },
+      {
+        "name": "Lanzallamas",
+        "type": "Fuego",
+        "power": 90
+      }
+    ]
+  },
+  "716": {
+    "id": 716,
+    "name": "Xerneas",
+    "types": [
+      "Hada"
+    ],
+    "stats": {
+      "hp": 126,
+      "atk": 131,
+      "def": 95,
+      "spa": 131,
+      "spd": 98,
+      "spe": 99
+    },
+    "catchRate": 45,
+    "baseXp": 306,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Fuerza Lunar",
+        "type": "Hada",
+        "power": 100
+      },
+      {
+        "name": "Rayo",
+        "type": "Eléctrico",
+        "power": 90
+      }
+    ]
+  },
+  "724": {
+    "id": 724,
+    "name": "Decidueye",
+    "types": [
+      "Planta",
+      "Fantasma"
+    ],
+    "stats": {
+      "hp": 78,
+      "atk": 107,
+      "def": 75,
+      "spa": 100,
+      "spd": 100,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseXp": 239,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Puntada Sombría",
+        "type": "Fantasma",
+        "power": 85
+      },
+      {
+        "name": "Hoja Aguda",
+        "type": "Planta",
+        "power": 90
+      }
+    ]
+  },
+  "727": {
+    "id": 727,
+    "name": "Incineroar",
+    "types": [
+      "Fuego",
+      "Siniestro"
+    ],
+    "stats": {
+      "hp": 95,
+      "atk": 115,
+      "def": 90,
+      "spa": 80,
+      "spd": 90,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseXp": 239,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Lariat Oscuro",
+        "type": "Siniestro",
+        "power": 85
+      },
+      {
+        "name": "Envite Ígneo",
+        "type": "Fuego",
+        "power": 110
+      }
+    ]
+  },
+  "730": {
+    "id": 730,
+    "name": "Primarina",
+    "types": [
+      "Agua",
+      "Hada"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 74,
+      "def": 74,
+      "spa": 126,
+      "spd": 116,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseXp": 239,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Aria Burbuja",
+        "type": "Agua",
+        "power": 90
+      },
+      {
+        "name": "Fuerza Lunar",
+        "type": "Hada",
+        "power": 95
+      }
+    ]
+  },
+  "745": {
+    "id": 745,
+    "name": "Lycanroc",
+    "types": [
+      "Roca"
+    ],
+    "stats": {
+      "hp": 75,
+      "atk": 115,
+      "def": 65,
+      "spa": 55,
+      "spd": 65,
+      "spe": 112
+    },
+    "catchRate": 90,
+    "baseXp": 170,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Roca Afilada",
+        "type": "Roca",
+        "power": 100
+      },
+      {
+        "name": "Triturar",
+        "type": "Siniestro",
+        "power": 80
+      }
+    ]
+  },
+  "778": {
+    "id": 778,
+    "name": "Mimikyu",
+    "types": [
+      "Fantasma",
+      "Hada"
+    ],
+    "stats": {
+      "hp": 55,
+      "atk": 90,
+      "def": 80,
+      "spa": 50,
+      "spd": 105,
+      "spe": 96
+    },
+    "catchRate": 45,
+    "baseXp": 167,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Carantoña",
+        "type": "Hada",
+        "power": 90
+      },
+      {
+        "name": "Garra Umbría",
+        "type": "Fantasma",
+        "power": 75
+      }
+    ]
+  },
+  "784": {
+    "id": 784,
+    "name": "Kommo-o",
+    "types": [
+      "Dragón",
+      "Lucha"
+    ],
+    "stats": {
+      "hp": 75,
+      "atk": 110,
+      "def": 125,
+      "spa": 100,
+      "spd": 105,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseXp": 270,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Fragor Escamas",
+        "type": "Dragón",
+        "power": 110
+      },
+      {
+        "name": "A Bocajarro",
+        "type": "Lucha",
+        "power": 110
+      }
+    ]
+  },
+  "812": {
+    "id": 812,
+    "name": "Rillaboom",
+    "types": [
+      "Planta"
+    ],
+    "stats": {
+      "hp": 100,
+      "atk": 125,
+      "def": 90,
+      "spa": 60,
+      "spd": 70,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseXp": 265,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Batería Asalto",
+        "type": "Planta",
+        "power": 85
+      },
+      {
+        "name": "Fuerza Equina",
+        "type": "Tierra",
+        "power": 95
+      }
+    ]
+  },
+  "815": {
+    "id": 815,
+    "name": "Cinderace",
+    "types": [
+      "Fuego"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 116,
+      "def": 75,
+      "spa": 65,
+      "spd": 75,
+      "spe": 119
+    },
+    "catchRate": 45,
+    "baseXp": 265,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Balón Ígneo",
+        "type": "Fuego",
+        "power": 115
+      },
+      {
+        "name": "Patada Salto Alta",
+        "type": "Lucha",
+        "power": 110
+      }
+    ]
+  },
+  "823": {
+    "id": 823,
+    "name": "Corviknight",
+    "types": [
+      "Volador",
+      "Acero"
+    ],
+    "stats": {
+      "hp": 98,
+      "atk": 87,
+      "def": 105,
+      "spa": 53,
+      "spd": 85,
+      "spe": 67
+    },
+    "catchRate": 45,
+    "baseXp": 248,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Pájaro Osado",
+        "type": "Volador",
+        "power": 110
+      },
+      {
+        "name": "Cabeza de Hierro",
+        "type": "Acero",
+        "power": 85
+      }
+    ]
+  },
+  "849": {
+    "id": 849,
+    "name": "Toxtricity",
+    "types": [
+      "Eléctrico",
+      "Veneno"
+    ],
+    "stats": {
+      "hp": 75,
+      "atk": 98,
+      "def": 70,
+      "spa": 114,
+      "spd": 70,
+      "spe": 75
+    },
+    "catchRate": 45,
+    "baseXp": 176,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Amplificador",
+        "type": "Eléctrico",
+        "power": 85
+      },
+      {
+        "name": "Bomba Lodo",
+        "type": "Veneno",
+        "power": 90
+      }
+    ]
+  },
+  "887": {
+    "id": 887,
+    "name": "Dragapult",
+    "types": [
+      "Dragón",
+      "Fantasma"
+    ],
+    "stats": {
+      "hp": 88,
+      "atk": 120,
+      "def": 75,
+      "spa": 100,
+      "spd": 75,
+      "spe": 142
+    },
+    "catchRate": 45,
+    "baseXp": 300,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Dracoflechas",
+        "type": "Dragón",
+        "power": 100
+      },
+      {
+        "name": "Bola Sombra",
+        "type": "Fantasma",
+        "power": 85
+      }
+    ]
+  },
+  "888": {
+    "id": 888,
+    "name": "Zacian",
+    "types": [
+      "Hada",
+      "Acero"
+    ],
+    "stats": {
+      "hp": 92,
+      "atk": 150,
+      "def": 115,
+      "spa": 80,
+      "spd": 115,
+      "spe": 148
+    },
+    "catchRate": 10,
+    "baseXp": 335,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Tajo Supremo",
+        "type": "Acero",
+        "power": 105
+      },
+      {
+        "name": "Carantoña",
+        "type": "Hada",
+        "power": 90
+      }
+    ]
+  },
+  "908": {
+    "id": 908,
+    "name": "Meowscarada",
+    "types": [
+      "Planta",
+      "Siniestro"
+    ],
+    "stats": {
+      "hp": 76,
+      "atk": 110,
+      "def": 70,
+      "spa": 81,
+      "spd": 70,
+      "spe": 123
+    },
+    "catchRate": 45,
+    "baseXp": 265,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Truco Floral",
+        "type": "Planta",
+        "power": 85
+      },
+      {
+        "name": "Tajo Umbrío",
+        "type": "Siniestro",
+        "power": 75
+      }
+    ]
+  },
+  "911": {
+    "id": 911,
+    "name": "Skeledirge",
+    "types": [
+      "Fuego",
+      "Fantasma"
+    ],
+    "stats": {
+      "hp": 104,
+      "atk": 75,
+      "def": 100,
+      "spa": 110,
+      "spd": 75,
+      "spe": 66
+    },
+    "catchRate": 45,
+    "baseXp": 265,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Canto Ardiente",
+        "type": "Fuego",
+        "power": 85
+      },
+      {
+        "name": "Bola Sombra",
+        "type": "Fantasma",
+        "power": 85
+      }
+    ]
+  },
+  "937": {
+    "id": 937,
+    "name": "Ceruledge",
+    "types": [
+      "Fuego",
+      "Fantasma"
+    ],
+    "stats": {
+      "hp": 75,
+      "atk": 125,
+      "def": 80,
+      "spa": 60,
+      "spd": 100,
+      "spe": 85
+    },
+    "catchRate": 25,
+    "baseXp": 263,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Espada Lamento",
+        "type": "Fuego",
+        "power": 90
+      },
+      {
+        "name": "Garra Umbría",
+        "type": "Fantasma",
+        "power": 75
+      }
+    ]
+  },
+  "959": {
+    "id": 959,
+    "name": "Tinkaton",
+    "types": [
+      "Hada",
+      "Acero"
+    ],
+    "stats": {
+      "hp": 85,
+      "atk": 75,
+      "def": 77,
+      "spa": 70,
+      "spd": 105,
+      "spe": 94
+    },
+    "catchRate": 45,
+    "baseXp": 253,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Martillo Colosal",
+        "type": "Acero",
+        "power": 130
+      },
+      {
+        "name": "Carantoña",
+        "type": "Hada",
+        "power": 90
+      }
+    ]
+  },
+  "979": {
+    "id": 979,
+    "name": "Annihilape",
+    "types": [
+      "Lucha",
+      "Fantasma"
+    ],
+    "stats": {
+      "hp": 110,
+      "atk": 115,
+      "def": 80,
+      "spa": 50,
+      "spd": 90,
+      "spe": 90
+    },
+    "catchRate": 45,
+    "baseXp": 268,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Puño Furia",
+        "type": "Fantasma",
+        "power": 95
+      },
+      {
+        "name": "A Bocajarro",
+        "type": "Lucha",
+        "power": 110
+      }
+    ]
+  },
+  "998": {
+    "id": 998,
+    "name": "Baxcalibur",
+    "types": [
+      "Dragón",
+      "Hielo"
+    ],
+    "stats": {
+      "hp": 115,
+      "atk": 145,
+      "def": 92,
+      "spa": 75,
+      "spd": 86,
+      "spe": 87
+    },
+    "catchRate": 10,
+    "baseXp": 300,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Asalto Espadón",
+        "type": "Dragón",
+        "power": 120
+      },
+      {
+        "name": "Chuzos",
+        "type": "Hielo",
+        "power": 85
+      }
+    ]
+  },
+  "1007": {
+    "id": 1007,
+    "name": "Koraidon",
+    "types": [
+      "Lucha",
+      "Dragón"
+    ],
+    "stats": {
+      "hp": 100,
+      "atk": 135,
+      "def": 115,
+      "spa": 85,
+      "spd": 100,
+      "spe": 135
+    },
+    "catchRate": 3,
+    "baseXp": 335,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Nitrochoque",
+        "type": "Lucha",
+        "power": 105
+      },
+      {
+        "name": "Enfado",
+        "type": "Dragón",
+        "power": 115
+      }
+    ]
+  },
+  "1008": {
+    "id": 1008,
+    "name": "Miraidon",
+    "types": [
+      "Eléctrico",
+      "Dragón"
+    ],
+    "stats": {
+      "hp": 100,
+      "atk": 85,
+      "def": 100,
+      "spa": 135,
+      "spd": 115,
+      "spe": 135
+    },
+    "catchRate": 3,
+    "baseXp": 335,
+    "evo": null,
+    "moves": [
+      {
+        "name": "Electroderrape",
+        "type": "Eléctrico",
+        "power": 105
+      },
+      {
+        "name": "Pulso Dragón",
+        "type": "Dragón",
+        "power": 90
+      }
+    ]
+  }
+}

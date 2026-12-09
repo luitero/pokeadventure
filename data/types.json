@@ -1,0 +1,180 @@
+{
+  "colors": {
+    "Normal": "#A8A77A",
+    "Fuego": "#EE8130",
+    "Agua": "#6390F0",
+    "Planta": "#7AC74C",
+    "Eléctrico": "#F7D02C",
+    "Hielo": "#96D9D6",
+    "Lucha": "#C22E28",
+    "Veneno": "#A33EA1",
+    "Tierra": "#E2BF65",
+    "Volador": "#A98FF3",
+    "Psíquico": "#F95587",
+    "Bicho": "#A6B91A",
+    "Roca": "#B6A136",
+    "Fantasma": "#735797",
+    "Dragón": "#6F35FC",
+    "Siniestro": "#705746",
+    "Acero": "#B7B7CE",
+    "Hada": "#D685AD"
+  },
+  "chart": {
+    "Normal": {
+      "Roca": 0.5,
+      "Fantasma": 0,
+      "Acero": 0.5
+    },
+    "Fuego": {
+      "Fuego": 0.5,
+      "Agua": 0.5,
+      "Planta": 2,
+      "Hielo": 2,
+      "Bicho": 2,
+      "Roca": 0.5,
+      "Dragón": 0.5,
+      "Acero": 2
+    },
+    "Agua": {
+      "Fuego": 2,
+      "Agua": 0.5,
+      "Planta": 0.5,
+      "Tierra": 2,
+      "Roca": 2,
+      "Dragón": 0.5
+    },
+    "Planta": {
+      "Fuego": 0.5,
+      "Agua": 2,
+      "Planta": 0.5,
+      "Veneno": 0.5,
+      "Tierra": 2,
+      "Volador": 0.5,
+      "Bicho": 0.5,
+      "Roca": 2,
+      "Dragón": 0.5,
+      "Acero": 0.5
+    },
+    "Eléctrico": {
+      "Agua": 2,
+      "Planta": 0.5,
+      "Eléctrico": 0.5,
+      "Tierra": 0,
+      "Volador": 2,
+      "Dragón": 0.5
+    },
+    "Hielo": {
+      "Fuego": 0.5,
+      "Agua": 0.5,
+      "Planta": 2,
+      "Hielo": 0.5,
+      "Tierra": 2,
+      "Volador": 2,
+      "Dragón": 2,
+      "Acero": 0.5
+    },
+    "Lucha": {
+      "Normal": 2,
+      "Hielo": 2,
+      "Veneno": 0.5,
+      "Volador": 0.5,
+      "Psíquico": 0.5,
+      "Bicho": 0.5,
+      "Roca": 2,
+      "Fantasma": 0,
+      "Siniestro": 2,
+      "Acero": 2,
+      "Hada": 0.5
+    },
+    "Veneno": {
+      "Planta": 2,
+      "Veneno": 0.5,
+      "Tierra": 0.5,
+      "Roca": 0.5,
+      "Fantasma": 0.5,
+      "Acero": 0,
+      "Hada": 2
+    },
+    "Tierra": {
+      "Fuego": 2,
+      "Planta": 0.5,
+      "Eléctrico": 2,
+      "Veneno": 2,
+      "Volador": 0,
+      "Bicho": 0.5,
+      "Roca": 2,
+      "Acero": 2
+    },
+    "Volador": {
+      "Planta": 2,
+      "Eléctrico": 0.5,
+      "Lucha": 2,
+      "Bicho": 2,
+      "Roca": 0.5,
+      "Acero": 0.5
+    },
+    "Psíquico": {
+      "Lucha": 2,
+      "Veneno": 2,
+      "Psíquico": 0.5,
+      "Siniestro": 0,
+      "Acero": 0.5
+    },
+    "Bicho": {
+      "Fuego": 0.5,
+      "Planta": 2,
+      "Lucha": 0.5,
+      "Veneno": 0.5,
+      "Volador": 0.5,
+      "Psíquico": 2,
+      "Fantasma": 0.5,
+      "Siniestro": 2,
+      "Acero": 0.5,
+      "Hada": 0.5
+    },
+    "Roca": {
+      "Fuego": 2,
+      "Hielo": 2,
+      "Lucha": 0.5,
+      "Tierra": 0.5,
+      "Volador": 2,
+      "Bicho": 2,
+      "Acero": 0.5
+    },
+    "Fantasma": {
+      "Normal": 0,
+      "Psíquico": 2,
+      "Fantasma": 2,
+      "Siniestro": 0.5
+    },
+    "Dragón": {
+      "Dragón": 2,
+      "Acero": 0.5,
+      "Hada": 0
+    },
+    "Siniestro": {
+      "Lucha": 0.5,
+      "Psíquico": 2,
+      "Fantasma": 2,
+      "Siniestro": 0.5,
+      "Hada": 0.5
+    },
+    "Acero": {
+      "Fuego": 0.5,
+      "Agua": 0.5,
+      "Eléctrico": 0.5,
+      "Hielo": 2,
+      "Roca": 2,
+      "Acero": 0.5,
+      "Hada": 2
+    },
+    "Hada": {
+      "Fuego": 0.5,
+      "Lucha": 2,
+      "Veneno": 0.5,
+      "Dragón": 2,
+      "Siniestro": 2,
+      "Acero": 0.5
+    }
+  }
+}
