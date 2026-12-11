@@ -21,6 +21,20 @@
       "toMap": "kanto_pallet",
       "toX": 8,
       "toY": 1
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "toMap": "kanto_route2",
+      "toX": 7,
+      "toY": 10
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "toMap": "kanto_route2",
+      "toX": 8,
+      "toY": 10
     }
   ],
   "tiles": [
@@ -32,8 +46,8 @@
       1,
       1,
       1,
-      1,
-      1,
+      7,
+      7,
       1,
       1,
       1,

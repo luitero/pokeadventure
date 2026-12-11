@@ -60,7 +60,7 @@
       {
         "id": "kanto_route2",
         "name": "Bosque Verde / Ruta 2",
-        "file": null,
+        "file": "./data/maps/kanto_route2.json",
         "minLevel": 11,
         "maxLevel": 22,
         "encounters": [
