@@ -24,7 +24,6 @@ export class IdleAI {
       const enemy = this.battle.activeBattle.enemy;
       if (!this.battle.activeBattle.isBoss && this.shouldAutoCatch(state, enemy)) {
         const eStats = this.battle.save.computeStats(enemy);
-        // Throw ball if below 55% HP or shiny/masterball
         if (enemy.currentHp <= eStats.maxHp * 0.55 || state.settings.autoBall === 'masterball') {
           return this.battle.tryCatch(state, state.settings.autoBall);
         }
@@ -32,7 +31,7 @@ export class IdleAI {
       return this.battle.executePlayerMove(state, -1);
     }
 
-    // 2. Auto-heal if lead HP is very low (< 25%)
+    // 2. Auto-heal if lead HP is low (< 25%)
     const lead = this.battle.getLeadPokemon(state);
     if (!lead) {
       this.battle.healTeam(state);
@@ -44,29 +43,26 @@ export class IdleAI {
       return { log: '❤️ Descanso rápido en el Centro Pokémon (PS al 100%).' };
     }
 
-    // 3. Walk in tall grass
+    // 3. Smart BFS navigation to nearest tall grass (never gets stuck on houses/fences/ponds!)
     const curTile = this.map.getTile(state.world.x, state.world.y);
-    let dir = 'down';
+    let dir = null;
+
     if (curTile !== 2) {
-      const target = this.map.findNearestTallGrass(state);
-      if (target) {
-        const dx = target.x - state.world.x;
-        const dy = target.y - state.world.y;
-        if (Math.abs(dx) > Math.abs(dy)) dir = dx > 0 ? 'right' : 'left';
-        else dir = dy > 0 ? 'down' : 'up';
-      }
+      dir = this.map.findNextStepToTallGrass(state);
     } else {
       // Patrol neighboring tall grass tiles
       const dirs = ['up', 'down', 'left', 'right'].sort(() => Math.random() - 0.5);
       for (const d of dirs) {
-        let nx = state.world.x + (d === 'right' ? 1 : d === 'left' ? -1 : 0);
-        let ny = state.world.y + (d === 'down' ? 1 : d === 'up' ? -1 : 0);
+        const nx = state.world.x + (d === 'right' ? 1 : d === 'left' ? -1 : 0);
+        const ny = state.world.y + (d === 'down' ? 1 : d === 'up' ? -1 : 0);
         if (this.map.getTile(nx, ny) === 2) {
           dir = d;
           break;
         }
       }
     }
+
+    if (!dir) dir = ['up', 'down', 'left', 'right'][Math.floor(Math.random() * 4)];
 
     const res = this.map.tryMove(state, dir);
     if (res.moved && res.inTallGrass && Math.random() < this.data.config.encounterRatePerGrassStep) {
