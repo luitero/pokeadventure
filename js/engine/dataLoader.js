@@ -5,15 +5,15 @@ export class DataLoader {
     this.regions = [];
     this.pokemon = {};
     this.mapsCache = {};
-    this.localSpriteAvailability = new Map();
   }
 
   async init() {
+    const v = 'v10';
     const [config, types, regions, pokemonBase] = await Promise.all([
-      fetch('./data/config.json').then(r => r.json()),
-      fetch('./data/types.json').then(r => r.json()),
-      fetch('./data/regions.json').then(r => r.json()),
-      fetch('./data/pokemon_base.json').then(r => r.json())
+      fetch(`./data/config.json?${v}`).then(r => r.json()),
+      fetch(`./data/types.json?${v}`).then(r => r.json()),
+      fetch(`./data/regions.json?${v}`).then(r => r.json()),
+      fetch(`./data/pokemon_base.json?${v}`).then(r => r.json())
     ]);
     this.config = config;
     this.types = types;
@@ -24,7 +24,6 @@ export class DataLoader {
   getSpecies(id) {
     const key = String(id);
     if (this.pokemon[key]) return this.pokemon[key];
-    // Fallback generic entry for any ID 1..1025 not yet in pokemon_base.json
     return {
       id: Number(id),
       name: `Pokémon #${id}`,
@@ -54,7 +53,7 @@ export class DataLoader {
     const { region, mapMeta } = this.getMapMeta(mapId);
     if (mapMeta.file) {
       try {
-        const res = await fetch(mapMeta.file);
+        const res = await fetch(`${mapMeta.file}?v10`);
         if (res.ok) {
           const data = await res.json();
           this.mapsCache[mapId] = { ...data, theme: region.theme };
@@ -64,42 +63,58 @@ export class DataLoader {
         console.warn('Map load fallback for', mapId, e);
       }
     }
-    // Procedural pixel-art route fallback so all 9 regions are immediately playable
     const generated = this.generateProceduralRoute(mapMeta, region);
     this.mapsCache[mapId] = generated;
     return generated;
   }
 
   generateProceduralRoute(mapMeta, region) {
-    const w = 16, h = 12;
-    const tiles = [];
+    const w = 20, h = 16;
+    const tiles = Array.from({ length: h }, () => Array(w).fill(0));
     for (let y = 0; y < h; y++) {
-      const row = [];
       for (let x = 0; x < w; x++) {
         if (y === 0 || y === h - 1 || x === 0 || x === w - 1) {
-          row.push(1); // border trees
-        } else if (x === 7 || x === 8) {
-          row.push(3); // central path
-        } else if ((y >= 2 && y <= 4 && (x <= 5 || x >= 10)) || (y >= 6 && y <= 9 && (x <= 5 || x >= 10))) {
-          row.push(2); // tall grass patches
-        } else {
-          row.push(0); // normal grass
+          tiles[y][x] = (x + y) % 2 === 0 ? 14 : 1;
         }
       }
-      tiles.push(row);
     }
-    // Place Pokémon Center and Gym on the route
-    tiles[5][5] = 5;
-    tiles[5][6] = 3;
-    tiles[5][10] = 6;
-    tiles[5][9] = 3;
+    // Winding central plaza & paths
+    for (let y = 2; y <= 13; y++) { tiles[y][9] = 3; tiles[y][10] = 3; }
+    for (let x = 3; x <= 16; x++) { tiles[7][x] = 3; tiles[8][x] = 3; }
+    for (let y = 6; y <= 9; y++) for (let x = 8; x <= 11; x++) tiles[y][x] = 13;
+
+    // Place Pokémon Center (5,6), Gym (14,6), Poké Mart (5,11), House (14,11) with footprints (21)
+    const placeB = (ax, ay, id, l, r, u) => {
+      for (let yy = ay - u; yy <= ay; yy++) for (let xx = ax - l; xx <= ax + r; xx++) tiles[yy][xx] = 21;
+      tiles[ay][ax] = id;
+    };
+    placeB(5, 6, 5, 1, 1, 1);
+    placeB(14, 6, 6, 1, 2, 1);
+    placeB(5, 11, 9, 1, 1, 1);
+    placeB(14, 11, 10, 1, 1, 1);
+    tiles[6][12] = 20; // Gym sign
+    tiles[6][7] = 19;  // Lamppost
+    tiles[11][7] = 19;
+
+    // Rich tall grass patches & scenic pond
+    for (let y = 1; y <= 3; y++) {
+      for (let x = 2; x <= 7; x++) tiles[y][x] = 2;
+      for (let x = 12; x <= 17; x++) tiles[y][x] = 2;
+    }
+    for (let y = 12; y <= 14; y++) {
+      for (let x = 2; x <= 7; x++) tiles[y][x] = 4;
+      for (let x = 12; x <= 17; x++) tiles[y][x] = 2;
+    }
+    // Flowers & fences
+    tiles[4][8] = 15; tiles[4][11] = 15; tiles[10][8] = 15; tiles[10][11] = 15;
+    tiles[9][2] = 12; tiles[9][3] = 12; tiles[9][16] = 12; tiles[9][17] = 12;
 
     return {
       id: mapMeta.id,
       name: mapMeta.name,
       width: w,
       height: h,
-      spawn: { x: 7, y: 8 },
+      spawn: { x: 9, y: 8 },
       warps: [],
       theme: region.theme,
       tiles
@@ -107,41 +122,17 @@ export class DataLoader {
   }
 
   getSpriteUrl(id, isShiny = false) {
-    const padded = String(id).padStart(4, '0');
-    const localKey = `${padded}_${isShiny ? 's' : 'n'}`;
-    if (this.localSpriteAvailability.get(localKey) === true) {
-      return `${this.config.spriteSources.localBase}${padded}${isShiny ? '_shiny' : ''}.png`;
-    }
     const tpl = isShiny ? this.config.spriteSources.remoteShiny : this.config.spriteSources.remoteNormal;
     return tpl.replace('{id}', String(id));
   }
 
-  // Apply sprite to <img> with automatic local-first -> remote fallback
   applySprite(imgEl, id, isShiny = false) {
     if (!imgEl || !id) return;
-    const padded = String(id).padStart(4, '0');
-    const localUrl = `${this.config.spriteSources.localBase}${padded}${isShiny ? '_shiny' : ''}.png`;
-    const remoteTpl = isShiny ? this.config.spriteSources.remoteShiny : this.config.spriteSources.remoteNormal;
-    const remoteUrl = remoteTpl.replace('{id}', String(id));
-    const localKey = `${padded}_${isShiny ? 's' : 'n'}`;
-
+    const url = this.getSpriteUrl(id, isShiny);
     imgEl.classList.toggle('shiny', !!isShiny);
-
-    if (this.localSpriteAvailability.get(localKey) === false) {
-      if (imgEl.src !== remoteUrl) imgEl.src = remoteUrl;
-      return;
+    if (imgEl.dataset.currentSrc !== url) {
+      imgEl.dataset.currentSrc = url;
+      imgEl.src = url;
     }
-
-    imgEl.onerror = () => {
-      this.localSpriteAvailability.set(localKey, false);
-      imgEl.onerror = null;
-      imgEl.src = remoteUrl;
-    };
-    imgEl.onload = () => {
-      if (imgEl.src.includes(padded)) {
-        this.localSpriteAvailability.set(localKey, true);
-      }
-    };
-    imgEl.src = localUrl;
   }
 }
