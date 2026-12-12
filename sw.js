@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pokeidle200-v6';
+const CACHE_NAME = 'pokeidle200-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -19,7 +19,11 @@ const CORE_ASSETS = [
   './data/regions.json',
   './data/pokemon_base.json',
   './data/maps/kanto_pallet.json',
-  './data/maps/kanto_route1.json'
+  './data/maps/kanto_route1.json',
+  './data/maps/kanto_viridian.json',
+  './data/maps/kanto_route2.json',
+  './assets/tilesets/hoenn_tileset.png',
+  './assets/sprites/characters/brendan.png'
 ];
 
 self.addEventListener('install', (e) => {
@@ -38,18 +42,19 @@ self.addEventListener('activate', (e) => {
   self.clients.claim();
 });
 
+// NETWORK-FIRST: always gets fresh GitHub Pages updates immediately (even in Brave),
+// and falls back to offline cache automatically when there is no internet.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    caches.match(e.request).then((cached) => {
-      const net = fetch(e.request).then((res) => {
+    fetch(e.request, { cache: 'no-cache' })
+      .then((res) => {
         if (res && (res.status === 200 || res.type === 'opaque')) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
         }
         return res;
-      }).catch(() => cached);
-      return cached || net;
-    })
+      })
+      .catch(() => caches.match(e.request))
   );
 });
