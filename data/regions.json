@@ -5,7 +5,7 @@
     "badge": "Medalla Roca / Liga Kanto",
     "levelRange": [
       1,
-      26
+      32
     ],
     "theme": {
       "grass": "#58a55c",
@@ -109,7 +109,7 @@
         "name": "Ruta 3 · Monte Moon",
         "file": "./data/maps/kanto_route3.json",
         "minLevel": 17,
-        "maxLevel": 23,
+        "maxLevel": 22,
         "encounters": [
           17,
           25,
@@ -122,18 +122,94 @@
       },
       {
         "id": "kanto_mtmoon",
-        "name": "Cueva Monte Moon",
+        "name": "Monte Moon 1F · Galería",
         "file": "./data/maps/kanto_mtmoon.json",
-        "minLevel": 19,
-        "maxLevel": 26,
+        "minLevel": 18,
+        "maxLevel": 24,
         "encounters": [
           25,
           64,
           74,
           92,
           95,
+          133
+        ]
+      },
+      {
+        "id": "kanto_mtmoon_b2",
+        "name": "Monte Moon B2 · Cámara Magma",
+        "file": "./data/maps/kanto_mtmoon_b2.json",
+        "minLevel": 20,
+        "maxLevel": 26,
+        "encounters": [
+          58,
+          64,
+          74,
+          92,
+          95,
+          147
+        ]
+      },
+      {
+        "id": "kanto_route4",
+        "name": "Ruta 4 · Valle Cerezos",
+        "file": "./data/maps/kanto_route4.json",
+        "minLevel": 20,
+        "maxLevel": 26,
+        "encounters": [
+          17,
+          25,
+          58,
+          63,
+          129,
+          133
+        ]
+      },
+      {
+        "id": "kanto_cerulean",
+        "name": "Ciudad Celeste",
+        "file": "./data/maps/kanto_cerulean.json",
+        "minLevel": 21,
+        "maxLevel": 27,
+        "encounters": [
+          7,
+          8,
+          25,
+          63,
+          129,
+          130,
+          133
+        ]
+      },
+      {
+        "id": "kanto_route24",
+        "name": "Puente Pepita · Cabo Celeste",
+        "file": "./data/maps/kanto_route24.json",
+        "minLevel": 22,
+        "maxLevel": 28,
+        "encounters": [
+          1,
+          4,
+          7,
+          25,
+          64,
           133,
           147
+        ]
+      },
+      {
+        "id": "kanto_cerulean_cave",
+        "name": "Gruta Celeste · Acueducto",
+        "file": "./data/maps/kanto_cerulean_cave.json",
+        "minLevel": 24,
+        "maxLevel": 32,
+        "encounters": [
+          64,
+          94,
+          130,
+          148,
+          133,
+          150
         ]
       }
     ]

@@ -8,7 +8,7 @@ export class DataLoader {
   }
 
   async init() {
-    const v = 'v12';
+    const v = 'v13';
     const [config, types, regions, pokemonBase] = await Promise.all([
       fetch(`./data/config.json?${v}`).then(r => r.json()),
       fetch(`./data/types.json?${v}`).then(r => r.json()),
@@ -48,7 +48,8 @@ export class DataLoader {
         int_lab: 'Laboratorio Oak',
         int_house: 'Casa de Bruno',
         int_gym: 'Estadio del Gimnasio',
-        int_museum: 'Museo de la Ciencia'
+        int_museum: 'Museo de la Ciencia',
+        int_cerulean_gym: 'Gimnasio Acuático Celeste'
       };
       return {
         region: this.regions[0],
@@ -67,7 +68,7 @@ export class DataLoader {
 
     // Load interior maps directly from ./data/maps/int_*.json
     if (mapId && mapId.startsWith('int_')) {
-      const res = await fetch(`./data/maps/${mapId}.json?v12`);
+      const res = await fetch(`./data/maps/${mapId}.json?v13`);
       if (res.ok) {
         const data = await res.json();
         this.mapsCache[mapId] = data;
@@ -78,7 +79,7 @@ export class DataLoader {
     const { region, mapMeta } = this.getMapMeta(mapId);
     if (mapMeta.file) {
       try {
-        const res = await fetch(`${mapMeta.file}?v12`);
+        const res = await fetch(`${mapMeta.file}?v13`);
         if (res.ok) {
           const data = await res.json();
           this.mapsCache[mapId] = { ...data, theme: region.theme };
@@ -151,7 +152,7 @@ export class DataLoader {
   }
 
   getItemIconUrl(itemId) {
-    return `./assets/items/${itemId}.png?v12`;
+    return `./assets/items/${itemId}.png?v13`;
   }
 
   getSpriteUrl(id, isShiny = false) {

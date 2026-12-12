@@ -1,0 +1,304 @@
+{
+  "id": "int_cerulean_gym",
+  "name": "Gimnasio Acuático Celeste",
+  "isInterior": true,
+  "bgImage": "./assets/interiors/cerulean_gym.png",
+  "width": 16,
+  "height": 12,
+  "spawn": {
+    "x": 7,
+    "y": 10
+  },
+  "warps": [
+    {
+      "x": 7,
+      "y": 11,
+      "toMap": "__RETURN__"
+    },
+    {
+      "x": 8,
+      "y": 11,
+      "toMap": "__RETURN__"
+    }
+  ],
+  "signs": [
+    {
+      "x": 7,
+      "y": 1,
+      "title": "COMPUERTA ACUÁTICA",
+      "text": "Gimnasio Oficial de Ciudad Celeste — Especialidad: Agua. ¡Desafía a la Líder Misty en la plataforma central!"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "gym_misty",
+      "name": "Líder Misty",
+      "sprite": 16,
+      "dir": "down",
+      "x": 8,
+      "y": 3,
+      "dialogue": "¡Hola, aspirante! Soy Misty, la Líder del Gimnasio de Ciudad Celeste. ¡Mi estrategia es el ataque total con Pokémon de tipo Agua! ¿Estás listo?",
+      "action": "trainer",
+      "trainer": {
+        "name": "Líder Misty (Celeste)",
+        "rewardMoney": 4200,
+        "team": [
+          {
+            "id": 8,
+            "level": 22
+          },
+          {
+            "id": 130,
+            "level": 24
+          },
+          {
+            "id": 9,
+            "level": 26
+          }
+        ]
+      }
+    },
+    {
+      "id": "gym_swimmer",
+      "name": "Nadadora Coral",
+      "sprite": 18,
+      "dir": "left",
+      "x": 13,
+      "y": 6,
+      "dialogue": "¡El agua de esta piscina está perfecta! ¿Quieres calentar antes de enfrentarte a Misty?",
+      "action": "trainer",
+      "trainer": {
+        "name": "Nadadora Coral",
+        "rewardMoney": 1600,
+        "team": [
+          {
+            "id": 7,
+            "level": 19
+          },
+          {
+            "id": 8,
+            "level": 21
+          }
+        ]
+      }
+    }
+  ],
+  "tiles": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      7,
+      7,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ]
+}
