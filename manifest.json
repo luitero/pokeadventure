@@ -1,7 +1,8 @@
 {
+  "id": "./index.html",
   "name": "PokéIdle 200",
   "short_name": "PokéIdle",
-  "description": "Juego personal de Pokémon Idle pixel-art con 9 regiones, nivel máximo 200 y control híbrido Auto/Manual.",
+  "description": "Juego personal de Pokémon Idle pixel-art estilo GBA con 9 regiones, nivel máximo 200 y control híbrido Auto/Manual.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -13,13 +14,19 @@
       "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
