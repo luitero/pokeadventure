@@ -22,7 +22,9 @@ class PokeIdleGame {
 
   async start() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
+        reg.update().catch(() => {});
+      }).catch(() => {});
     }
 
     await this.data.init();
@@ -53,6 +55,15 @@ class PokeIdleGame {
 
     this.refreshAll();
     this.restartLoop();
+
+    // Smooth 60fps GBA render loop (walking animation, shimmering water, swaying flowers)
+    const rafRender = () => {
+      if (this.activeTab === 'tabGame' && this.map && this.state) {
+        this.map.render(this.state);
+      }
+      requestAnimationFrame(rafRender);
+    };
+    requestAnimationFrame(rafRender);
 
     // Auto-save periodically & when app goes to background
     setInterval(() => this.save.save(this.state), 10000);
@@ -115,6 +126,11 @@ class PokeIdleGame {
     }
     if (res.interact === 'gym') {
       this.challengeCurrentBoss();
+      return;
+    }
+    if (res.interact === 'pokemart') {
+      this.switchTab('tabShop');
+      this.hud.toast('🏪 Bienvenido a la Tienda Pokémon');
       return;
     }
     if (res.warp) {
@@ -306,6 +322,8 @@ class PokeIdleGame {
         const act = this.map.interactFacing(this.state);
         if (act === 'pokecenter') doHeal();
         else if (act === 'gym') this.challengeCurrentBoss();
+        else if (act === 'pokemart') { this.switchTab('tabShop'); this.hud.toast('🏪 Tienda Pokémon'); }
+        else if (act === 'sign') this.hud.toast(`📍 ${this.map.currentMap?.name || 'Cartel'}`);
         else this.hud.toast('Nada con lo que interactuar delante');
       }
     });
