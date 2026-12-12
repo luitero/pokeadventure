@@ -46,7 +46,7 @@
         "name": "Ruta 1 (Kanto)",
         "file": "./data/maps/kanto_route1.json",
         "minLevel": 4,
-        "maxLevel": 10,
+        "maxLevel": 9,
         "encounters": [
           16,
           19,
@@ -58,10 +58,26 @@
         ]
       },
       {
+        "id": "kanto_viridian",
+        "name": "Ciudad Verde",
+        "file": "./data/maps/kanto_viridian.json",
+        "minLevel": 8,
+        "maxLevel": 14,
+        "encounters": [
+          16,
+          19,
+          25,
+          58,
+          63,
+          74,
+          129
+        ]
+      },
+      {
         "id": "kanto_route2",
         "name": "Bosque Verde / Ruta 2",
         "file": "./data/maps/kanto_route2.json",
-        "minLevel": 11,
+        "minLevel": 12,
         "maxLevel": 22,
         "encounters": [
           25,
