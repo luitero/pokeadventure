@@ -26,7 +26,7 @@
       "x": 6,
       "y": 2,
       "title": "MARCADOR OFICIAL",
-      "text": "Estadio Oficial de la Liga Pokémon. ¡Acércate al Líder en el centro de la pista para comenzar el combate!"
+      "text": "Estadio Oficial de la Liga Pokémon. ¡Habla con el Líder en la pista para disputar la Medalla!"
     }
   ],
   "npcs": [
@@ -34,9 +34,10 @@
       "id": "gym_leader",
       "name": "Líder de Gimnasio",
       "sprite": 3,
+      "dir": "down",
       "x": 7,
       "y": 3,
-      "dialogue": "¡Bienvenido al Estadio del Gimnasio! Has llegado lejos, pero ahora toca demostrar tu fuerza... ¡Adelante!",
+      "dialogue": "¡Bienvenido al Estadio! Has demostrado coraje al llegar hasta aquí... ¡que empiece el combate por la Medalla!",
       "action": "boss"
     }
   ],

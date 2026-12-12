@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="PokéIdle" />
   <link rel="apple-touch-icon" href="./icon-512.png" />
-  <link rel="stylesheet" href="./css/style.css?v=11" />
+  <link rel="stylesheet" href="./css/style.css?v=12" />
 </head>
 <body>
   <!-- TOP HUD BAR -->
@@ -33,7 +33,7 @@
     <section class="tab-view active" id="tabGame">
       <!-- 2D Pixel-Art Map Canvas -->
       <div class="map-wrapper">
-        <canvas id="mapCanvas" width="384" height="288"></canvas>
+        <canvas id="mapCanvas" width="416" height="320"></canvas>
         <div class="map-overlay-top">
           <span class="lvl-tag" id="hudRouteLevels">Nv. 2–5</span>
           <div class="speed-group">
@@ -171,6 +171,18 @@
       <div class="shop-list" id="shopList"></div>
 
       <div class="panel-header" style="margin-top:16px;">
+        <h2>Personaje jugable</h2>
+      </div>
+      <div class="settings-box" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <span class="muted">Elige el aspecto de tu entrenador en el mapa:</span>
+        <select id="selAvatar" class="mini-select" aria-label="Personaje">
+          <option value="brendan">🧢 Bruno (Esmeralda)</option>
+          <option value="nate">🔴 Rizzo (B2/W2)</option>
+          <option value="rosa">🎀 Nanci (B2/W2)</option>
+        </select>
+      </div>
+
+      <div class="panel-header" style="margin-top:16px;">
         <h2>Sincronizar iPhone ↔ Samsung</h2>
       </div>
       <div class="settings-box">
@@ -230,6 +242,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script type="module" src="./js/main.js?v=11"></script>
+  <script type="module" src="./js/main.js?v=12"></script>
 </body>
 </html>

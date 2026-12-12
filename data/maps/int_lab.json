@@ -26,13 +26,13 @@
       "x": 10,
       "y": 7,
       "title": "MÁQUINA POKÉ BALL",
-      "text": "Una cápsula de investigación conectada a la Pokédex Nacional (1–1025)."
+      "text": "Cápsula de investigación conectada a la Pokédex Nacional (1–1025)."
     },
     {
       "x": 1,
       "y": 7,
-      "title": "LIBROS DE INVESTIGACIÓN",
-      "text": "«Nota del Prof. Oak: con el Amuleto Iris de la tienda, la probabilidad de encontrar Shinies se triplica.»"
+      "title": "NOTAS DEL PROF. OAK",
+      "text": "«Consejo: el Amuleto Iris de la tienda triplica tu suerte con los Pokémon Shiny.»"
     }
   ],
   "npcs": [
@@ -40,9 +40,10 @@
       "id": "prof_oak",
       "name": "Profesor Oak",
       "sprite": 2,
+      "dir": "down",
       "x": 6,
       "y": 4,
-      "dialogue": "¡Hola Bruno! Qué alegría verte por mi laboratorio.",
+      "dialogue": "¡Hola! Qué alegría verte por mi laboratorio.",
       "action": "pokedex_check"
     }
   ],

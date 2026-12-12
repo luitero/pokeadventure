@@ -26,7 +26,7 @@
       "x": 6,
       "y": 4,
       "title": "ESTANTERÍA",
-      "text": "Estanterías llenas de Poké Balls, Super Balls, Ultra Balls y Pociones recién traídas."
+      "text": "Estanterías con Poké Balls, Super Balls, Ultra Balls, Pociones y el codiciado Amuleto Iris."
     }
   ],
   "npcs": [
@@ -34,11 +34,12 @@
       "id": "mart_clerk",
       "name": "Dependiente",
       "sprite": 1,
+      "dir": "right",
       "x": 1,
       "y": 3,
       "interactX": 3,
       "interactY": 3,
-      "dialogue": "¡Bienvenido a la Tienda Pokémon! Te abro nuestro catálogo de objetos ahora mismo.",
+      "dialogue": "¡Bienvenido a la Tienda Pokémon! Te abro nuestro catálogo de objetos al instante.",
       "action": "shop"
     }
   ],

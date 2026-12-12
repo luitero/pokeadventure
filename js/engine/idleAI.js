@@ -52,14 +52,14 @@ export class IdleAI {
     const curTile = this.map.getTile(state.world.x, state.world.y);
     let dir = null;
 
-    if (curTile !== 2) {
+    if (!this.map.isEncounterTile(curTile)) {
       dir = this.map.findNextStepToTallGrass(state);
     } else {
       const dirs = ['up', 'down', 'left', 'right'].sort(() => Math.random() - 0.5);
       for (const d of dirs) {
         const nx = state.world.x + (d === 'right' ? 1 : d === 'left' ? -1 : 0);
         const ny = state.world.y + (d === 'down' ? 1 : d === 'up' ? -1 : 0);
-        if (this.map.getTile(nx, ny) === 2 && !this.map.getNpcAt(nx, ny)) {
+        if (this.map.isEncounterTile(this.map.getTile(nx, ny)) && !this.map.getNpcAt(nx, ny)) {
           dir = d;
           break;
         }

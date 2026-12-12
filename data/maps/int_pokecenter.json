@@ -26,13 +26,13 @@
       "x": 10,
       "y": 1,
       "title": "PC DE ALMACENAMIENTO",
-      "text": "Terminal del Sistema de Almacenamiento Pokémon. Abre la pestaña ⚔️ Equipo para gestionar tu Caja PC."
+      "text": "Sistema de Almacenamiento Pokémon. Abre la pestaña ⚔️ Equipo para mover Pokémon entre tu Equipo y la Caja PC."
     },
     {
       "x": 11,
       "y": 1,
       "title": "MAPA DE REGIONES",
-      "text": "Un mapa detallado con las 9 regiones Pokémon: desde Pueblo Paleta hasta el Área Cero (Nv. 200)."
+      "text": "Mapa oficial con las 9 regiones del mundo Pokémon: desde Kanto hasta Paldea (Nv. 200)."
     }
   ],
   "npcs": [
@@ -40,20 +40,22 @@
       "id": "nurse_joy",
       "name": "Enfermera Joy",
       "sprite": 0,
+      "dir": "down",
       "x": 7,
       "y": 2,
       "interactX": 7,
       "interactY": 4,
-      "dialogue": "¡Bienvenido al Centro Pokémon! Hemos restaurado todos los PS de tu equipo al 100%. ¡Esperamos volver a verte!",
+      "dialogue": "¡Bienvenido al Centro Pokémon! Hemos curado por completo a todo tu equipo. ¡Esperamos verte pronto!",
       "action": "heal"
     },
     {
       "id": "pc_visitor",
       "name": "Entrenadora Ana",
       "sprite": 4,
+      "dir": "right",
       "x": 3,
       "y": 6,
-      "dialogue": "¡Qué acogedor es este Centro Pokémon! Acércate al mostrador y habla con la Enfermera Joy para curarte gratis."
+      "dialogue": "¡Qué diferencia con los nuevos sprites! Habla con la Enfermera Joy en el mostrador siempre que necesites curarte gratis."
     }
   ],
   "tiles": [

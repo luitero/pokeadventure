@@ -129,6 +129,13 @@ class PokeIdleGame {
       this.switchTab('tabShop');
     } else if (act === 'boss') {
       this.challengeCurrentBoss();
+    } else if (act && act.type === 'trainer') {
+      const b = this.battle.startTrainerBattle(this.state, act.trainer);
+      if (b) {
+        this.switchTab('tabGame');
+        this.refreshAll(b.log);
+        return;
+      }
     }
     this.refreshAll();
   }
@@ -160,6 +167,8 @@ class PokeIdleGame {
         const reg = this.data.getRegion(this.state.world.regionId);
         text = `¡Bienvenido al Estadio de ${reg.name}! Soy ${reg.boss.name}. Prepárate... ¡que comience el combate de Gimnasio!`;
         this.pendingDialogAction = 'boss';
+      } else if (npc.action === 'trainer' && npc.trainer) {
+        this.pendingDialogAction = { type: 'trainer', trainer: npc.trainer };
       }
 
       this.hud.showDialog(`💬 ${npc.name.toUpperCase()}`, text);
@@ -376,6 +385,15 @@ class PokeIdleGame {
       this.state.settings.autoBall = e.target.value;
       this.save.save(this.state);
     });
+    const selAv = document.getElementById('selAvatar');
+    if (selAv) {
+      selAv.addEventListener('change', (e) => {
+        this.state.settings.avatar = e.target.value;
+        this.save.save(this.state);
+        this.hud.toast('Personaje actualizado ✓');
+        this.refreshAll();
+      });
+    }
 
     // Manual D-pad & A/B buttons
     document.querySelectorAll('.d-btn').forEach(btn => {

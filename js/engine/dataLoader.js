@@ -8,7 +8,7 @@ export class DataLoader {
   }
 
   async init() {
-    const v = 'v11';
+    const v = 'v12';
     const [config, types, regions, pokemonBase] = await Promise.all([
       fetch(`./data/config.json?${v}`).then(r => r.json()),
       fetch(`./data/types.json?${v}`).then(r => r.json()),
@@ -47,7 +47,8 @@ export class DataLoader {
         int_mart: 'Tienda Pokémon',
         int_lab: 'Laboratorio Oak',
         int_house: 'Casa de Bruno',
-        int_gym: 'Estadio del Gimnasio'
+        int_gym: 'Estadio del Gimnasio',
+        int_museum: 'Museo de la Ciencia'
       };
       return {
         region: this.regions[0],
@@ -66,7 +67,7 @@ export class DataLoader {
 
     // Load interior maps directly from ./data/maps/int_*.json
     if (mapId && mapId.startsWith('int_')) {
-      const res = await fetch(`./data/maps/${mapId}.json?v11`);
+      const res = await fetch(`./data/maps/${mapId}.json?v12`);
       if (res.ok) {
         const data = await res.json();
         this.mapsCache[mapId] = data;
@@ -77,7 +78,7 @@ export class DataLoader {
     const { region, mapMeta } = this.getMapMeta(mapId);
     if (mapMeta.file) {
       try {
-        const res = await fetch(`${mapMeta.file}?v11`);
+        const res = await fetch(`${mapMeta.file}?v12`);
         if (res.ok) {
           const data = await res.json();
           this.mapsCache[mapId] = { ...data, theme: region.theme };
@@ -93,57 +94,56 @@ export class DataLoader {
   }
 
   generateProceduralRoute(mapMeta, region) {
-    const w = 20, h = 16;
+    const w = 24, h = 18;
     const tiles = Array.from({ length: h }, () => Array(w).fill(0));
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
         if (y === 0 || y === h - 1 || x === 0 || x === w - 1) {
-          tiles[y][x] = (x + y) % 2 === 0 ? 14 : 1;
+          tiles[y][x] = (x + y) % 2 === 0 ? 14 : 33;
         }
       }
     }
-    for (let y = 2; y <= 13; y++) { tiles[y][9] = 3; tiles[y][10] = 3; }
-    for (let x = 3; x <= 16; x++) { tiles[7][x] = 3; tiles[8][x] = 3; }
-    for (let y = 6; y <= 9; y++) for (let x = 8; x <= 11; x++) tiles[y][x] = 13;
+    for (let y = 2; y <= 15; y++) { tiles[y][11] = 3; tiles[y][12] = 3; }
+    for (let x = 3; x <= 20; x++) { tiles[7][x] = 3; tiles[8][x] = 3; tiles[13][x] = 3; tiles[14][x] = 3; }
+    for (let y = 7; y <= 10; y++) for (let x = 10; x <= 13; x++) tiles[y][x] = 13;
 
     const placeB = (ax, ay, id, l, r, u) => {
       for (let yy = ay - u; yy <= ay; yy++) for (let xx = ax - l; xx <= ax + r; xx++) tiles[yy][xx] = 21;
       tiles[ay][ax] = id;
     };
-    placeB(5, 6, 5, 1, 1, 1);    // Poké Center
-    placeB(14, 6, 6, 2, 2, 2);   // GRAND Gym
-    placeB(5, 11, 9, 1, 1, 1);   // Poké Mart
-    placeB(14, 11, 22, 1, 1, 1); // Blooming Flower Planter
-    tiles[6][11] = 20;           // Gym sign
-    tiles[6][7] = 19;            // Lamppost
-    tiles[11][7] = 19;
-    tiles[8][8] = 17;            // Route sign
+    placeB(5, 6, 5, 1, 2, 2);     // Pokémon Center (4x4)
+    placeB(17, 6, 6, 2, 2, 2);    // Grand Gym (5x4)
+    placeB(5, 12, 9, 1, 2, 2);    // Poké Mart (4x4)
+    placeB(17, 12, 30, 1, 2, 2);  // Cozy Cabin (4x4)
+    tiles[6][14] = 20;            // Gym sign
+    tiles[7][9] = 19; tiles[7][14] = 19;
+    tiles[9][10] = 17;            // Route sign
 
-    for (let y = 1; y <= 3; y++) {
-      for (let x = 2; x <= 7; x++) tiles[y][x] = 2;
-      for (let x = 12; x <= 17; x++) tiles[y][x] = 2;
+    for (let y = 1; y <= 2; y++) {
+      for (let x = 2; x <= 9; x++) tiles[y][x] = 2;
+      for (let x = 14; x <= 21; x++) tiles[y][x] = 2;
     }
-    for (let y = 12; y <= 14; y++) {
-      for (let x = 2; x <= 7; x++) tiles[y][x] = 4;
-      for (let x = 12; x <= 17; x++) tiles[y][x] = 2;
+    for (let y = 15; y <= 16; y++) {
+      for (let x = 2; x <= 8; x++) tiles[y][x] = 4;
+      for (let x = 15; x <= 21; x++) tiles[y][x] = 2;
     }
-    tiles[12][5] = 26; // Wooden pier
-    tiles[4][8] = 15; tiles[4][11] = 15; tiles[10][8] = 15; tiles[10][11] = 15;
-    tiles[9][2] = 24; tiles[9][17] = 24; // Palm trees
+    tiles[15][5] = 26; tiles[15][3] = 36; tiles[16][7] = 37;
+    tiles[12][2] = 24; tiles[12][21] = 24;
+    tiles[10][10] = 15; tiles[10][13] = 15;
 
     return {
       id: mapMeta.id,
       name: mapMeta.name,
       width: w,
       height: h,
-      spawn: { x: 9, y: 8 },
+      spawn: { x: 11, y: 9 },
       warps: [],
       signs: [
-        { x: 8, y: 8, title: mapMeta.name.toUpperCase(), text: `Región de ${region.name} (Nv. ${mapMeta.minLevel}–${mapMeta.maxLevel}). ¡Entra al Gran Gimnasio para retar a ${region.boss.name}!` },
-        { x: 11, y: 6, title: 'GIMNASIO POKÉMON', text: `Líder de ${region.name}: ${region.boss.name}. ¡Demuestra el poder de tu equipo!` }
+        { x: 10, y: 9, title: mapMeta.name.toUpperCase(), text: `Región de ${region.name} (Nv. ${mapMeta.minLevel}–${mapMeta.maxLevel}). ¡Entra al Gran Gimnasio para retar a ${region.boss.name}!` },
+        { x: 14, y: 6, title: 'GIMNASIO POKÉMON', text: `Líder de ${region.name}: ${region.boss.name}. ¡Demuestra el poder de tu equipo!` }
       ],
       npcs: [
-        { id: `${mapMeta.id}_npc`, name: 'Guía Local', sprite: 4, x: 10, y: 9, dialogue: `¡Bienvenido a ${mapMeta.name}! Los Pokémon salvajes de esta zona rondan el Nv. ${mapMeta.minLevel}–${mapMeta.maxLevel}.` }
+        { id: `${mapMeta.id}_npc`, name: 'Guía Local', sprite: 12, dir: 'down', x: 13, y: 9, dialogue: `¡Bienvenido a ${mapMeta.name}! Los Pokémon salvajes de esta zona rondan el Nv. ${mapMeta.minLevel}–${mapMeta.maxLevel}.` }
       ],
       theme: region.theme,
       tiles
@@ -151,7 +151,7 @@ export class DataLoader {
   }
 
   getItemIconUrl(itemId) {
-    return `./assets/items/${itemId}.png?v11`;
+    return `./assets/items/${itemId}.png?v12`;
   }
 
   getSpriteUrl(id, isShiny = false) {

@@ -26,7 +26,7 @@
       "x": 4,
       "y": 4,
       "title": "TELEVISIÓN",
-      "text": "Reportaje especial en TV: «¡Un entrenador de Pueblo Paleta aspira a conquistar las 9 regiones hasta el Nivel 200!»"
+      "text": "Noticias de Kanto: «¡Han descubierto nuevos cristales luminosos en la Cueva del Monte Moon!»"
     }
   ],
   "npcs": [
@@ -34,9 +34,10 @@
       "id": "mom",
       "name": "Mamá",
       "sprite": 6,
+      "dir": "down",
       "x": 6,
       "y": 5,
-      "dialogue": "¡Hola cariño! Descansa un ratito en casa... ¡Listo, tú y tus Pokémon estáis completamente recuperados!",
+      "dialogue": "¡Hola cariño! Descansa un ratito en casa... ¡Listo, tú y tus Pokémon estáis al 100 % de energía!",
       "action": "heal"
     }
   ],

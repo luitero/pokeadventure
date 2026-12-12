@@ -62,7 +62,7 @@
         "name": "Ciudad Verde",
         "file": "./data/maps/kanto_viridian.json",
         "minLevel": 8,
-        "maxLevel": 14,
+        "maxLevel": 13,
         "encounters": [
           16,
           19,
@@ -77,15 +77,61 @@
         "id": "kanto_route2",
         "name": "Bosque Verde / Ruta 2",
         "file": "./data/maps/kanto_route2.json",
-        "minLevel": 12,
-        "maxLevel": 22,
+        "minLevel": 11,
+        "maxLevel": 17,
         "encounters": [
+          10,
+          12,
+          25,
+          58,
+          63,
+          92,
+          133
+        ]
+      },
+      {
+        "id": "kanto_pewter",
+        "name": "Ciudad Plateada",
+        "file": "./data/maps/kanto_pewter.json",
+        "minLevel": 14,
+        "maxLevel": 19,
+        "encounters": [
+          17,
+          25,
+          58,
+          74,
+          95,
+          133
+        ]
+      },
+      {
+        "id": "kanto_route3",
+        "name": "Ruta 3 · Monte Moon",
+        "file": "./data/maps/kanto_route3.json",
+        "minLevel": 17,
+        "maxLevel": 23,
+        "encounters": [
+          17,
           25,
           58,
           63,
           74,
+          95,
+          133
+        ]
+      },
+      {
+        "id": "kanto_mtmoon",
+        "name": "Cueva Monte Moon",
+        "file": "./data/maps/kanto_mtmoon.json",
+        "minLevel": 19,
+        "maxLevel": 26,
+        "encounters": [
+          25,
+          64,
+          74,
           92,
-          129,
+          95,
           133,
           147
         ]

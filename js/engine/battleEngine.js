@@ -74,6 +74,27 @@ export class BattleEngine {
     return this.activeBattle;
   }
 
+
+  startTrainerBattle(state, trainer) {
+    if (!trainer || !trainer.team || !trainer.team.length) return null;
+    const queue = trainer.team.map(t => this.save.createPokemon(t.id, t.level, false));
+    const first = queue.shift();
+    const sp = this.data.getSpecies(first.speciesId);
+    this.registerPokedex(state, first.speciesId, { seen: true });
+
+    this.activeBattle = {
+      isBoss: false,
+      isTrainer: true,
+      trainerName: trainer.name,
+      bossName: trainer.name,
+      rewardMoney: trainer.rewardMoney || 500,
+      bossQueue: queue,
+      enemy: first,
+      log: `⚔️ ¡${trainer.name} te desafía! Saca a ${sp.name} (Nv.${first.level}).`
+    };
+    return this.activeBattle;
+  }
+
   calcDamage(attacker, defender, move) {
     const atkSp = this.data.getSpecies(attacker.speciesId);
     const defSp = this.data.getSpecies(defender.speciesId);
@@ -175,8 +196,8 @@ export class BattleEngine {
     let msg = `${prefixMsg} ¡${eSp.name} derrotado! +${xpGain} XP, +${moneyGain}₽.`;
     if (lvlMsgs.length) msg += ' ' + lvlMsgs.join(' ');
 
-    // If Boss has more Pokémon in queue
-    if (this.activeBattle.isBoss && this.activeBattle.bossQueue.length > 0) {
+    // If Boss or Trainer has more Pokémon in queue
+    if ((this.activeBattle.isBoss || this.activeBattle.isTrainer) && this.activeBattle.bossQueue.length > 0) {
       const nextEnemy = this.activeBattle.bossQueue.shift();
       this.activeBattle.enemy = nextEnemy;
       const nSp = this.data.getSpecies(nextEnemy.speciesId);
@@ -184,6 +205,13 @@ export class BattleEngine {
       msg += ` ${this.activeBattle.bossName} saca a ${nSp.name} (Nv.${nextEnemy.level})!`;
       this.activeBattle.log = msg;
       return { ended: false, log: msg };
+    }
+
+    // If Route Trainer defeated
+    if (this.activeBattle.isTrainer) {
+      const reward = this.activeBattle.rewardMoney || 500;
+      state.money += reward;
+      msg = `⚔️ ¡Venciste a ${this.activeBattle.trainerName}! Premio de entrenador: +${reward}₽.`;
     }
 
     // If Boss fully defeated
@@ -231,8 +259,8 @@ export class BattleEngine {
 
   tryCatch(state, ballId) {
     if (!this.activeBattle) return null;
-    if (this.activeBattle.isBoss) {
-      return { ended: false, caught: false, log: '¡No puedes capturar el Pokémon de un Líder!' };
+    if (this.activeBattle.isBoss || this.activeBattle.isTrainer) {
+      return { ended: false, caught: false, log: '¡No puedes capturar el Pokémon de otro entrenador!' };
     }
     if ((state.bag[ballId] || 0) <= 0) {
       return { ended: false, caught: false, log: `No te quedan ${ballId}. Compra más en la Tienda.` };

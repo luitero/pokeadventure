@@ -40,6 +40,8 @@ export class HUD {
     document.getElementById('chkCatchShiny').checked = !!state.settings.catchShiny;
     document.getElementById('chkCatchAll').checked = !!state.settings.catchAll;
     document.getElementById('selAutoBall').value = state.settings.autoBall || 'pokeball';
+    const selAv = document.getElementById('selAvatar');
+    if (selAv) selAv.value = state.settings.avatar || 'brendan';
   }
 
   updateBattleHUD(state, customLog = null) {
@@ -79,7 +81,7 @@ export class HUD {
       eBar.style.width = `${ePct}%`;
       eBar.className = 'hp-fill enemy ' + (ePct > 50 ? 'hp-high' : (ePct > 20 ? 'hp-mid' : 'hp-low'));
       document.getElementById('eHpText').textContent = `${e.currentHp}/${eSt.maxHp} PS`;
-      document.getElementById('vsBadge').textContent = battle.isBoss ? '🏆' : 'VS';
+      document.getElementById('vsBadge').textContent = battle.isBoss ? '🏆' : (battle.isTrainer ? '⚔️' : 'VS');
       this.data.applySprite(document.getElementById('eSprite'), e.speciesId, e.isShiny);
       document.getElementById('eSprite').style.visibility = 'visible';
 
