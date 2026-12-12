@@ -37,6 +37,30 @@
       "toY": 14
     }
   ],
+  "signs": [
+    {
+      "x": 11,
+      "y": 13,
+      "title": "RUTA 1",
+      "text": "Ruta 1 — Pueblo Paleta al sur, Ciudad Verde al norte. Consejo: camina por la hierba alta para entrenar y capturar Pokémon."
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "title": "PUENTE DEL LAGO",
+      "text": "¡Si tus Pokémon pierden PS, entra en el Centro Pokémon junto al camino o usa el botón ❤️ Curar!"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "route1_boy",
+      "name": "Joven Dani",
+      "sprite": 5,
+      "x": 6,
+      "y": 7,
+      "dialogue": "¡Oye! Por esta hierba alta a veces salen Pikachu, Bulbasaur, Charmander y Squirtle salvajes. ¡Asegúrate de llevar Poké Balls!"
+    }
+  ],
   "tiles": [
     [
       14,
@@ -72,11 +96,11 @@
       16,
       3,
       3,
-      0,
       15,
       15,
-      0,
-      0,
+      4,
+      4,
+      4,
       4,
       4,
       4,
@@ -96,9 +120,9 @@
       3,
       3,
       3,
-      3,
-      3,
-      3,
+      25,
+      25,
+      25,
       4,
       4,
       4,
@@ -118,9 +142,9 @@
       3,
       3,
       3,
-      3,
-      3,
-      3,
+      25,
+      25,
+      25,
       4,
       4,
       4,
@@ -137,12 +161,12 @@
       2,
       15,
       0,
-      0,
       2,
-      1,
       2,
-      3,
-      3,
+      2,
+      4,
+      26,
+      26,
       4,
       4,
       4,
@@ -159,14 +183,14 @@
       12,
       12,
       12,
-      12,
       2,
       2,
       2,
+      0,
       3,
       3,
       0,
-      0,
+      24,
       0,
       14
     ],
@@ -232,7 +256,7 @@
       3,
       0,
       0,
-      0,
+      28,
       0,
       1
     ],
@@ -261,7 +285,7 @@
     [
       14,
       0,
-      16,
+      27,
       15,
       3,
       3,

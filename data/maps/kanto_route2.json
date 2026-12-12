@@ -23,6 +23,30 @@
       "toY": 1
     }
   ],
+  "signs": [
+    {
+      "x": 11,
+      "y": 11,
+      "title": "BOSQUE VERDE",
+      "text": "Bosque Verde — Hábitat de Pokémon raros (Nv. 12–22): Growlithe, Abra, Gastly, Eevee y Dratini."
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "title": "REFUGIO DEL BOSQUE",
+      "text": "Puesto de curación de guardabosques. ¡Entra para descansar y curar gratis a tu equipo Pokémon!"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "forest_boy",
+      "name": "Cazabichos Leo",
+      "sprite": 5,
+      "x": 6,
+      "y": 5,
+      "dialogue": "¡Shhh! Dicen que entre estos árboles milenarios se esconden Dratini... y con algo de suerte, ¡hasta un Pokémon Shiny!"
+    }
+  ],
   "tiles": [
     [
       14,
@@ -166,7 +190,7 @@
       15,
       0,
       0,
-      0,
+      28,
       0,
       0,
       0,
@@ -208,12 +232,12 @@
       3,
       3,
       0,
-      16,
+      27,
       14,
       14,
       14,
       14,
-      16,
+      28,
       0,
       3,
       3,
@@ -233,7 +257,7 @@
       0,
       0,
       0,
-      0,
+      27,
       0,
       0,
       15,
@@ -278,7 +302,7 @@
       3,
       3,
       3,
-      3,
+      17,
       3,
       3,
       3,

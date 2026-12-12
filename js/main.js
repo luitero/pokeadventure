@@ -18,6 +18,7 @@ class PokeIdleGame {
     this.state = null;
     this.loopTimer = null;
     this.activeTab = 'tabGame';
+    this.pendingDialogAction = null;
   }
 
   async start() {
@@ -60,6 +61,7 @@ class PokeIdleGame {
     const rafRender = () => {
       if (this.activeTab === 'tabGame' && this.map && this.state) {
         this.map.render(this.state);
+    this.hud.updateInteractHint(this.state.settings.mode === 'manual' ? this.map.getNearbyInteractable(this.state) : null);
       }
       requestAnimationFrame(rafRender);
     };
@@ -87,6 +89,10 @@ class PokeIdleGame {
     this.loopTimer = setInterval(() => {
       if (this.state.started && this.state.settings.mode === 'auto') {
         const res = this.ai.step(this.state);
+        if (res && res.exitInterior) {
+          this.exitInteriorToReturn();
+          return;
+        }
         this.map.render(this.state);
         this.hud.updateTopBar(this.state);
         this.hud.updateBattleHUD(this.state, res?.log || null);
@@ -106,8 +112,68 @@ class PokeIdleGame {
     if (this.activeTab === 'tabShop') this.renderShop();
   }
 
+  async exitInteriorToReturn() {
+    const ret = this.state.world.returnPos || { mapId: 'kanto_pallet', x: 9, y: 7 };
+    this.hud.hideDialog();
+    await this.map.setMap(ret.mapId, this.state, { x: ret.x, y: ret.y });
+    this.state.world.dir = 'down';
+    this.save.save(this.state);
+    this.refreshAll();
+  }
+
+  closeDialogAndRunAction() {
+    this.hud.hideDialog();
+    const act = this.pendingDialogAction;
+    this.pendingDialogAction = null;
+    if (act === 'shop') {
+      this.switchTab('tabShop');
+    } else if (act === 'boss') {
+      this.challengeCurrentBoss();
+    }
+    this.refreshAll();
+  }
+
+  triggerInteractable(inter) {
+    if (!inter) return;
+    if (inter.type === 'sign') {
+      this.pendingDialogAction = null;
+      this.hud.showDialog(`📜 ${inter.sign.title || 'CARTEL'}`, inter.sign.text);
+      this.hud.updateInteractHint(null);
+      return;
+    }
+    if (inter.type === 'npc') {
+      const npc = inter.npc;
+      let text = npc.dialogue;
+      this.pendingDialogAction = null;
+
+      if (npc.action === 'heal') {
+        this.battle.healTeam(this.state);
+        this.save.save(this.state);
+        this.hud.toast('❤️ Equipo curado al 100%');
+      } else if (npc.action === 'pokedex_check') {
+        const caught = Object.values(this.state.pokedex).filter(d => d.caught).length;
+        const shinies = Object.values(this.state.pokedex).filter(d => d.shiny).length;
+        text = `¡Hola Bruno! Llevas ${caught} especies capturadas${shinies > 0 ? ` (${shinies} ✨ Shiny)` : ''} y ${this.state.badges.length}/9 medallas. ¡Sigue entrenando hacia el Nivel 200!`;
+      } else if (npc.action === 'shop') {
+        this.pendingDialogAction = 'shop';
+      } else if (npc.action === 'boss') {
+        const reg = this.data.getRegion(this.state.world.regionId);
+        text = `¡Bienvenido al Estadio de ${reg.name}! Soy ${reg.boss.name}. Prepárate... ¡que comience el combate de Gimnasio!`;
+        this.pendingDialogAction = 'boss';
+      }
+
+      this.hud.showDialog(`💬 ${npc.name.toUpperCase()}`, text);
+      this.hud.updateInteractHint(null);
+      this.hud.updateBattleHUD(this.state);
+    }
+  }
+
   async handleManualMove(dir) {
     if (!this.state.started) return;
+    if (this.hud.isDialogOpen()) {
+      this.closeDialogAndRunAction();
+      return;
+    }
     if (this.state.settings.mode === 'auto') {
       this.state.settings.mode = 'manual';
       this.hud.toast('Cambiado a modo MANUAL');
@@ -118,22 +184,24 @@ class PokeIdleGame {
     }
 
     const res = this.map.tryMove(this.state, dir);
-    if (res.interact === 'pokecenter') {
-      this.battle.healTeam(this.state);
-      this.hud.toast('❤️ Equipo curado en el Centro Pokémon');
-      this.refreshAll('❤️ Enfermera Joy curó a todo tu equipo.');
+    if (res.enterInterior) {
+      this.state.world.returnPos = res.enterInterior.returnPos;
+      await this.map.setMap(res.enterInterior.toMap, this.state);
+      this.hud.toast(`Entrando en ${this.map.currentMap.name}`);
+      this.save.save(this.state);
+      this.refreshAll();
       return;
     }
-    if (res.interact === 'gym') {
-      this.challengeCurrentBoss();
-      return;
-    }
-    if (res.interact === 'pokemart') {
-      this.switchTab('tabShop');
-      this.hud.toast('🏪 Bienvenido a la Tienda Pokémon');
+    if (res.interactable) {
+      this.triggerInteractable(res.interactable);
       return;
     }
     if (res.warp) {
+      if (res.warp.toMap === '__RETURN__') {
+        await this.exitInteriorToReturn();
+        this.hud.toast(`Volviendo a ${this.map.currentMap.name}`);
+        return;
+      }
       await this.map.setMap(res.warp.toMap, this.state, { x: res.warp.toX, y: res.warp.toY });
       this.hud.toast(`Entrando en ${this.map.currentMap.name}`);
       this.save.save(this.state);
@@ -313,34 +381,47 @@ class PokeIdleGame {
     document.querySelectorAll('.d-btn').forEach(btn => {
       btn.addEventListener('click', () => this.handleManualMove(btn.dataset.dir));
     });
-    document.getElementById('btnManualA').addEventListener('click', () => {
+    const handleActionA = () => {
+      if (this.hud.isDialogOpen()) {
+        this.closeDialogAndRunAction();
+        return;
+      }
       if (this.battle.activeBattle) {
         const res = this.battle.executePlayerMove(this.state, 0);
         this.save.save(this.state);
         this.refreshAll(res?.log);
       } else {
-        const act = this.map.interactFacing(this.state);
-        if (act === 'pokecenter') doHeal();
-        else if (act === 'gym') this.challengeCurrentBoss();
-        else if (act === 'pokemart') { this.switchTab('tabShop'); this.hud.toast('🏪 Tienda Pokémon'); }
-        else if (act === 'sign') this.hud.toast(`📍 ${this.map.currentMap?.name || 'Cartel'}`);
-        else this.hud.toast('Nada con lo que interactuar delante');
+        const nearby = this.map.interactFacing(this.state);
+        if (nearby) this.triggerInteractable(nearby);
+        else this.hud.toast('Acércate a un cartel, personaje o puerta');
       }
-    });
+    };
+
+    document.getElementById('btnManualA').addEventListener('click', handleActionA);
+    document.getElementById('gbaDialog').addEventListener('click', () => this.closeDialogAndRunAction());
+    document.getElementById('interactHint').addEventListener('click', handleActionA);
+
     document.getElementById('btnManualB').addEventListener('click', () => {
+      if (this.hud.isDialogOpen()) {
+        this.closeDialogAndRunAction();
+        return;
+      }
       if (this.battle.activeBattle) {
         const res = this.battle.runAway();
         this.refreshAll(res?.log);
       }
     });
 
-    // Keyboard controls (PC testing)
+    // Keyboard controls (Arrows/WASD + Enter/Space to read signs & talk!)
     window.addEventListener('keydown', (e) => {
       if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
       const mapKey = { ArrowUp: 'up', w: 'up', ArrowDown: 'down', s: 'down', ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right' };
       if (mapKey[e.key]) {
         e.preventDefault();
         this.handleManualMove(mapKey[e.key]);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleActionA();
       }
     });
 

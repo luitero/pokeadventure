@@ -23,6 +23,42 @@
       "toY": 14
     }
   ],
+  "signs": [
+    {
+      "x": 8,
+      "y": 8,
+      "title": "PUEBLO PALETA",
+      "text": "«Pueblo Paleta — Los colores de tu gran aventura te esperan.» Al norte: Ruta 1 hacia Ciudad Verde."
+    },
+    {
+      "x": 11,
+      "y": 10,
+      "title": "LABORATORIO OAK",
+      "text": "Laboratorio de Investigación Pokémon del Prof. Oak. ¡Entra por la puerta para revisar tu Pokédex!"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "title": "BUZÓN",
+      "text": "Casa de Bruno. ¡Entra por la puerta roja cuando quieras saludar a Mamá y descansar gratis!"
+    },
+    {
+      "x": 16,
+      "y": 5,
+      "title": "BUZÓN",
+      "text": "Casa de Azul. Nota pegada: «¡Me adelanté hacia el Gimnasio de Ciudad Verde, alcánzame si puedes!»"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "pallet_girl",
+      "name": "Laura",
+      "sprite": 4,
+      "x": 11,
+      "y": 7,
+      "dialogue": "¡Hola Bruno! Puedes dejar el modo AUTO entrenando o pasar a MANUAL para entrar a tu casa, al Centro Pokémon y al Laboratorio de Oak."
+    }
+  ],
   "tiles": [
     [
       14,
@@ -256,7 +292,7 @@
       3,
       3,
       3,
-      3,
+      17,
       3,
       3,
       3,
@@ -269,7 +305,7 @@
     [
       1,
       0,
-      0,
+      24,
       3,
       3,
       3,
@@ -284,25 +320,25 @@
       3,
       3,
       3,
-      0,
-      0,
+      24,
+      27,
       1
     ],
     [
       14,
-      0,
+      28,
       12,
       12,
       12,
       12,
-      15,
+      12,
       15,
       3,
       3,
       3,
       3,
       15,
-      15,
+      12,
       12,
       12,
       12,
@@ -320,8 +356,8 @@
       4,
       4,
       4,
-      4,
-      4,
+      26,
+      26,
       4,
       4,
       4,
@@ -342,8 +378,8 @@
       4,
       4,
       4,
-      4,
-      4,
+      26,
+      26,
       4,
       4,
       4,

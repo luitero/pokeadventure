@@ -19,6 +19,11 @@ export class IdleAI {
   step(state) {
     if (state.settings.mode !== 'auto' || !state.started) return null;
 
+    // 0. If inside an interior room, signal main loop to step back outside to farm!
+    if (this.map.currentMap?.isInterior) {
+      return { exitInterior: true, log: '🚪 Saliendo al exterior para entrenar en modo AUTO...' };
+    }
+
     // 1. If in battle, fight or auto-catch
     if (this.battle.activeBattle) {
       const enemy = this.battle.activeBattle.enemy;
@@ -43,19 +48,18 @@ export class IdleAI {
       return { log: '❤️ Descanso rápido en el Centro Pokémon (PS al 100%).' };
     }
 
-    // 3. Smart BFS navigation to nearest tall grass (never gets stuck on houses/fences/ponds!)
+    // 3. Smart BFS navigation to nearest tall grass
     const curTile = this.map.getTile(state.world.x, state.world.y);
     let dir = null;
 
     if (curTile !== 2) {
       dir = this.map.findNextStepToTallGrass(state);
     } else {
-      // Patrol neighboring tall grass tiles
       const dirs = ['up', 'down', 'left', 'right'].sort(() => Math.random() - 0.5);
       for (const d of dirs) {
         const nx = state.world.x + (d === 'right' ? 1 : d === 'left' ? -1 : 0);
         const ny = state.world.y + (d === 'down' ? 1 : d === 'up' ? -1 : 0);
-        if (this.map.getTile(nx, ny) === 2) {
+        if (this.map.getTile(nx, ny) === 2 && !this.map.getNpcAt(nx, ny)) {
           dir = d;
           break;
         }

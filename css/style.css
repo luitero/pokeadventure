@@ -791,3 +791,98 @@ body {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-3px); }
 }
+
+
+/* ===== GBA DIALOGUE BOX, SIGN HINT & ITEM ICONS (v11) ===== */
+.interact-hint {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  background: rgba(24, 30, 48, 0.92);
+  color: #f9e2af;
+  border: 2px solid #89b4fa;
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  animation: hintPop 0.18s ease-out;
+}
+.interact-hint.show { display: inline-flex; align-items: center; gap: 4px; }
+
+.gba-dialog {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  background: #f8f8f0;
+  color: #1f2430;
+  border: 3px solid #2b4570;
+  box-shadow: inset 0 0 0 2px #8aa8d6, 0 5px 16px rgba(0, 0, 0, 0.55);
+  border-radius: 10px;
+  padding: 8px 24px 9px 11px;
+  display: none;
+  cursor: pointer;
+  z-index: 20;
+}
+.gba-dialog.open { display: block; animation: hintPop 0.15s ease-out; }
+
+.gba-dialog-title {
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  color: #1e40af;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.gba-dialog-text {
+  font-size: 12.5px;
+  line-height: 1.38;
+  font-weight: 600;
+  color: #1e2430;
+}
+
+.gba-dialog-arrow {
+  position: absolute;
+  right: 9px;
+  bottom: 6px;
+  color: #dc2626;
+  font-size: 12px;
+  animation: gbaArrowBounce 0.7s ease-in-out infinite;
+}
+
+@keyframes gbaArrowBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+@keyframes hintPop {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.shop-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gba-item-icon {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.mini-item-ico {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  image-rendering: pixelated;
+}

@@ -16,10 +16,12 @@ export class HUD {
   }
 
   updateTopBar(state) {
-    const { region, mapMeta } = this.data.getMapMeta(state.world.mapId);
-    document.getElementById('hudRegion').textContent = region.name;
+    const isInt = state.world.mapId && state.world.mapId.startsWith('int_');
+    const reg = this.data.getRegion(state.world.regionId);
+    const { mapMeta } = this.data.getMapMeta(state.world.mapId);
+    document.getElementById('hudRegion').textContent = reg.name;
     document.getElementById('hudMapName').textContent = mapMeta.name;
-    document.getElementById('hudRouteLevels').textContent = `Nv. ${mapMeta.minLevel}–${mapMeta.maxLevel}`;
+    document.getElementById('hudRouteLevels').textContent = isInt ? '🏠 Interior' : `Nv. ${mapMeta.minLevel}–${mapMeta.maxLevel}`;
     document.getElementById('hudMoney').textContent = this.numFmt.format(state.money);
     document.getElementById('hudBadges').textContent = state.badges.length;
     document.getElementById('shopMoney').textContent = this.numFmt.format(state.money);
@@ -235,11 +237,15 @@ export class HUD {
     el.innerHTML = this.data.config.shopItems.map(item => {
       const owned = state.bag[item.id] || 0;
       const maxed = item.type === 'key' && owned > 0;
+      const iconUrl = this.data.getItemIconUrl(item.id);
       return `
         <div class="shop-item">
-          <div>
-            <strong>${item.name}</strong> <span class="muted">(Tienes: ${owned})</span>
-            <div class="muted">${item.desc}</div>
+          <div class="shop-item-left">
+            <img src="${iconUrl}" class="gba-item-icon" alt="${item.name}" />
+            <div>
+              <strong>${item.name}</strong> <span class="muted">(Tienes: ${owned})</span>
+              <div class="muted">${item.desc}</div>
+            </div>
           </div>
           <button class="act-btn primary-btn" data-buy="${item.id}" ${maxed ? 'disabled' : ''}>
             ${maxed ? 'Comprado' : `💰 ${this.numFmt.format(item.price)}`}
@@ -267,5 +273,38 @@ export class HUD {
       <div style="margin-top:6px;">${caughtText}${evoText}</div>
     `;
     document.getElementById('offlineModal').classList.add('open');
+  }
+
+  showDialog(title, text) {
+    const box = document.getElementById('gbaDialog');
+    if (!box) return;
+    document.getElementById('gbaDialogTitle').textContent = title || 'MENSAJE';
+    document.getElementById('gbaDialogText').textContent = text || '';
+    box.classList.add('open');
+  }
+
+  hideDialog() {
+    const box = document.getElementById('gbaDialog');
+    if (box) box.classList.remove('open');
+  }
+
+  isDialogOpen() {
+    const box = document.getElementById('gbaDialog');
+    return !!(box && box.classList.contains('open'));
+  }
+
+  updateInteractHint(nearby) {
+    const btn = document.getElementById('interactHint');
+    if (!btn) return;
+    if (!nearby || this.isDialogOpen()) {
+      btn.classList.remove('show');
+      return;
+    }
+    if (nearby.type === 'npc') {
+      btn.textContent = `💬 Hablar con ${nearby.npc.name} (A)`;
+    } else if (nearby.type === 'sign') {
+      btn.textContent = `📜 Leer ${nearby.sign.title || 'cartel'} (A)`;
+    }
+    btn.classList.add('show');
   }
 }
