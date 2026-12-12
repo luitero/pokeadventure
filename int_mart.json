@@ -1,0 +1,151 @@
+{
+  "id": "int_mart",
+  "name": "Tienda Pokémon",
+  "isInterior": true,
+  "bgImage": "./assets/interiors/mart.png",
+  "width": 11,
+  "height": 8,
+  "spawn": {
+    "x": 4,
+    "y": 6
+  },
+  "warps": [
+    {
+      "x": 3,
+      "y": 7,
+      "toMap": "__RETURN__"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "toMap": "__RETURN__"
+    }
+  ],
+  "signs": [
+    {
+      "x": 6,
+      "y": 4,
+      "title": "ESTANTERÍA",
+      "text": "Estanterías llenas de Poké Balls, Super Balls, Ultra Balls y Pociones recién traídas."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "mart_clerk",
+      "name": "Dependiente",
+      "sprite": 1,
+      "x": 1,
+      "y": 3,
+      "interactX": 3,
+      "interactY": 3,
+      "dialogue": "¡Bienvenido a la Tienda Pokémon! Te abro nuestro catálogo de objetos ahora mismo.",
+      "action": "shop"
+    }
+  ],
+  "tiles": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      7,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ]
+}

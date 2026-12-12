@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pokeidle200-v10';
+const CACHE_NAME = 'pokeidle200-v11';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -22,8 +22,26 @@ const CORE_ASSETS = [
   './data/maps/kanto_route1.json',
   './data/maps/kanto_viridian.json',
   './data/maps/kanto_route2.json',
+  './data/maps/int_pokecenter.json',
+  './data/maps/int_mart.json',
+  './data/maps/int_lab.json',
+  './data/maps/int_house.json',
+  './data/maps/int_gym.json',
   './assets/tilesets/hoenn_tileset.png',
-  './assets/sprites/characters/brendan.png'
+  './assets/sprites/characters/brendan.png',
+  './assets/sprites/characters/npcs.png',
+  './assets/interiors/pokecenter.png',
+  './assets/interiors/mart.png',
+  './assets/interiors/lab.png',
+  './assets/interiors/house.png',
+  './assets/interiors/gym.png',
+  './assets/items/pokeball.png',
+  './assets/items/superball.png',
+  './assets/items/ultraball.png',
+  './assets/items/masterball.png',
+  './assets/items/potion.png',
+  './assets/items/hyperpotion.png',
+  './assets/items/shinycharm.png'
 ];
 
 self.addEventListener('install', (e) => {
@@ -42,8 +60,6 @@ self.addEventListener('activate', (e) => {
   self.clients.claim();
 });
 
-// NETWORK-FIRST: always gets fresh GitHub Pages updates immediately (even in Brave),
-// and falls back to offline cache automatically when there is no internet.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(

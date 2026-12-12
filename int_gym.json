@@ -1,0 +1,189 @@
+{
+  "id": "int_gym",
+  "name": "Estadio del Gimnasio",
+  "isInterior": true,
+  "bgImage": "./assets/interiors/gym.png",
+  "width": 14,
+  "height": 9,
+  "spawn": {
+    "x": 6,
+    "y": 7
+  },
+  "warps": [
+    {
+      "x": 6,
+      "y": 8,
+      "toMap": "__RETURN__"
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "toMap": "__RETURN__"
+    }
+  ],
+  "signs": [
+    {
+      "x": 6,
+      "y": 2,
+      "title": "MARCADOR OFICIAL",
+      "text": "Estadio Oficial de la Liga Pokémon. ¡Acércate al Líder en el centro de la pista para comenzar el combate!"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "gym_leader",
+      "name": "Líder de Gimnasio",
+      "sprite": 3,
+      "x": 7,
+      "y": 3,
+      "dialogue": "¡Bienvenido al Estadio del Gimnasio! Has llegado lejos, pero ahora toca demostrar tu fuerza... ¡Adelante!",
+      "action": "boss"
+    }
+  ],
+  "tiles": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      7,
+      7,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ]
+}

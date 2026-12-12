@@ -1,0 +1,246 @@
+{
+  "id": "int_lab",
+  "name": "Laboratorio del Prof. Oak",
+  "isInterior": true,
+  "bgImage": "./assets/interiors/lab.png",
+  "width": 13,
+  "height": 13,
+  "spawn": {
+    "x": 6,
+    "y": 11
+  },
+  "warps": [
+    {
+      "x": 6,
+      "y": 12,
+      "toMap": "__RETURN__"
+    },
+    {
+      "x": 7,
+      "y": 12,
+      "toMap": "__RETURN__"
+    }
+  ],
+  "signs": [
+    {
+      "x": 10,
+      "y": 7,
+      "title": "MÁQUINA POKÉ BALL",
+      "text": "Una cápsula de investigación conectada a la Pokédex Nacional (1–1025)."
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "title": "LIBROS DE INVESTIGACIÓN",
+      "text": "«Nota del Prof. Oak: con el Amuleto Iris de la tienda, la probabilidad de encontrar Shinies se triplica.»"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "prof_oak",
+      "name": "Profesor Oak",
+      "sprite": 2,
+      "x": 6,
+      "y": 4,
+      "dialogue": "¡Hola Bruno! Qué alegría verte por mi laboratorio.",
+      "action": "pokedex_check"
+    }
+  ],
+  "tiles": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ]
+}

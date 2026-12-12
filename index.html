@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="PokéIdle" />
   <link rel="apple-touch-icon" href="./icon-512.png" />
-  <link rel="stylesheet" href="./css/style.css?v=10" />
+  <link rel="stylesheet" href="./css/style.css?v=11" />
 </head>
 <body>
   <!-- TOP HUD BAR -->
@@ -41,6 +41,14 @@
             <button class="mini-btn" id="btnHealQuick" title="Curar equipo">❤️ Curar</button>
             <button class="mini-btn boss-btn" id="btnChallengeBoss" title="Retar Líder de Región">🏆 Líder</button>
           </div>
+        </div>
+        <!-- Proximity Sign/NPC Hint Pill -->
+        <button class="interact-hint" id="interactHint" type="button">💬 Leer (A)</button>
+        <!-- Authentic GBA Dialogue Box -->
+        <div class="gba-dialog" id="gbaDialog" role="dialog" aria-live="polite">
+          <div class="gba-dialog-title" id="gbaDialogTitle">CARTEL</div>
+          <div class="gba-dialog-text" id="gbaDialogText"></div>
+          <span class="gba-dialog-arrow">▼</span>
         </div>
       </div>
 
@@ -83,9 +91,9 @@
         <div class="battle-actions" id="manualBattleActions" style="display:none;">
           <div class="moves-grid" id="movesGrid"></div>
           <div class="catch-row">
-            <button class="act-btn ball-btn" data-ball="pokeball">🔴 Poké (<span id="cntPokeball">0</span>)</button>
-            <button class="act-btn ball-btn" data-ball="superball">🔵 Super (<span id="cntSuperball">0</span>)</button>
-            <button class="act-btn ball-btn" data-ball="ultraball">🟡 Ultra (<span id="cntUltraball">0</span>)</button>
+            <button class="act-btn ball-btn" data-ball="pokeball"><img src="./assets/items/pokeball.png?v11" class="mini-item-ico" alt=""/> Poké (<span id="cntPokeball">0</span>)</button>
+            <button class="act-btn ball-btn" data-ball="superball"><img src="./assets/items/superball.png?v11" class="mini-item-ico" alt=""/> Super (<span id="cntSuperball">0</span>)</button>
+            <button class="act-btn ball-btn" data-ball="ultraball"><img src="./assets/items/ultraball.png?v11" class="mini-item-ico" alt=""/> Ultra (<span id="cntUltraball">0</span>)</button>
             <button class="act-btn run-btn" id="btnRun">🏃 Huir</button>
           </div>
         </div>
@@ -222,6 +230,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script type="module" src="./js/main.js?v=10"></script>
+  <script type="module" src="./js/main.js?v=11"></script>
 </body>
 </html>

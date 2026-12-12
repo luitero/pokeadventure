@@ -1,0 +1,162 @@
+{
+  "id": "int_house",
+  "name": "Casa de Bruno",
+  "isInterior": true,
+  "bgImage": "./assets/interiors/house.png",
+  "width": 11,
+  "height": 9,
+  "spawn": {
+    "x": 8,
+    "y": 7
+  },
+  "warps": [
+    {
+      "x": 8,
+      "y": 8,
+      "toMap": "__RETURN__"
+    },
+    {
+      "x": 9,
+      "y": 8,
+      "toMap": "__RETURN__"
+    }
+  ],
+  "signs": [
+    {
+      "x": 4,
+      "y": 4,
+      "title": "TELEVISIÓN",
+      "text": "Reportaje especial en TV: «¡Un entrenador de Pueblo Paleta aspira a conquistar las 9 regiones hasta el Nivel 200!»"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "mom",
+      "name": "Mamá",
+      "sprite": 6,
+      "x": 6,
+      "y": 5,
+      "dialogue": "¡Hola cariño! Descansa un ratito en casa... ¡Listo, tú y tus Pokémon estáis completamente recuperados!",
+      "action": "heal"
+    }
+  ],
+  "tiles": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      7,
+      0
+    ]
+  ]
+}

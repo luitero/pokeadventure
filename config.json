@@ -1,0 +1,79 @@
+{
+  "gameTitle": "PokéIdle 200",
+  "schemaVersion": 1,
+  "maxLevel": 200,
+  "xpCurve": {
+    "multiplier": 1.35,
+    "exponent": 3.1,
+    "battleXpScale": 0.85
+  },
+  "shinyChance": 0.01,
+  "shinyCharmMultiplier": 3.0,
+  "encounterRatePerGrassStep": 0.24,
+  "baseTickMs": 650,
+  "offlineMaxHours": 24,
+  "offlineBattlesPerMinute": 5.5,
+  "spriteSources": {
+    "localBase": "./assets/sprites/pokemon/",
+    "remoteNormal": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{id}.png",
+    "remoteShiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/{id}.png",
+    "remoteBack": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/{id}.png"
+  },
+  "shopItems": [
+    {
+      "id": "pokeball",
+      "name": "Poké Ball",
+      "price": 200,
+      "catchMult": 1.0,
+      "type": "ball",
+      "desc": "Captura Pokémon salvajes (x1.0)."
+    },
+    {
+      "id": "superball",
+      "name": "Super Ball",
+      "price": 600,
+      "catchMult": 1.6,
+      "type": "ball",
+      "desc": "Mejor ratio de captura (x1.6)."
+    },
+    {
+      "id": "ultraball",
+      "name": "Ultra Ball",
+      "price": 1200,
+      "catchMult": 2.4,
+      "type": "ball",
+      "desc": "Alto ratio de captura (x2.4)."
+    },
+    {
+      "id": "masterball",
+      "name": "Master Ball",
+      "price": 50000,
+      "catchMult": 255.0,
+      "type": "ball",
+      "desc": "Captura garantizada (100%)."
+    },
+    {
+      "id": "potion",
+      "name": "Poción",
+      "price": 300,
+      "heal": 50,
+      "type": "heal",
+      "desc": "Restaura 50 PS a un Pokémon."
+    },
+    {
+      "id": "hyperpotion",
+      "name": "Hiperpoción",
+      "price": 1500,
+      "heal": 300,
+      "type": "heal",
+      "desc": "Restaura 300 PS a un Pokémon."
+    },
+    {
+      "id": "shinycharm",
+      "name": "Amuleto Iris",
+      "price": 25000,
+      "type": "key",
+      "desc": "Triplica la probabilidad de encontrar Shinies."
+    }
+  ]
+}
