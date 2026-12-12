@@ -49,9 +49,12 @@ export class HUD {
       const needXp = Math.max(1, this.save.xpForLevel(lead.level + 1) - this.save.xpForLevel(lead.level));
       const xpPct = lead.level >= this.data.config.maxLevel ? 100 : Math.min(100, Math.max(0, Math.floor((curXp / needXp) * 100)));
 
+      const pPct = Math.max(0, Math.floor((lead.currentHp / pSt.maxHp) * 100));
       document.getElementById('pName').textContent = `${lead.isShiny ? '✨ ' : ''}${pSp.name}`;
       document.getElementById('pLvl').textContent = `Nv.${lead.level}`;
-      document.getElementById('pHpBar').style.width = `${Math.max(0, Math.floor((lead.currentHp / pSt.maxHp) * 100))}%`;
+      const pBar = document.getElementById('pHpBar');
+      pBar.style.width = `${pPct}%`;
+      pBar.className = 'hp-fill ' + (pPct > 50 ? 'hp-high' : (pPct > 20 ? 'hp-mid' : 'hp-low'));
       document.getElementById('pXpBar').style.width = `${xpPct}%`;
       document.getElementById('pHpText').textContent = `${lead.currentHp}/${pSt.maxHp} PS`;
       this.data.applySprite(document.getElementById('pSprite'), lead.speciesId, lead.isShiny);
@@ -59,15 +62,20 @@ export class HUD {
 
     const battle = this.battle.activeBattle;
     const actionsBox = document.getElementById('manualBattleActions');
+    const battleCard = document.getElementById('battleCard');
+    if (battleCard) battleCard.classList.toggle('in-battle', !!(battle && battle.enemy));
 
     if (battle && battle.enemy) {
       const e = battle.enemy;
       const eSp = this.data.getSpecies(e.speciesId);
       const eSt = this.save.computeStats(e);
+      const ePct = Math.max(0, Math.floor((e.currentHp / eSt.maxHp) * 100));
 
       document.getElementById('eName').textContent = `${e.isShiny ? '✨ ' : ''}${eSp.name}`;
       document.getElementById('eLvl').textContent = `Nv.${e.level}`;
-      document.getElementById('eHpBar').style.width = `${Math.max(0, Math.floor((e.currentHp / eSt.maxHp) * 100))}%`;
+      const eBar = document.getElementById('eHpBar');
+      eBar.style.width = `${ePct}%`;
+      eBar.className = 'hp-fill enemy ' + (ePct > 50 ? 'hp-high' : (ePct > 20 ? 'hp-mid' : 'hp-low'));
       document.getElementById('eHpText').textContent = `${e.currentHp}/${eSt.maxHp} PS`;
       document.getElementById('vsBadge').textContent = battle.isBoss ? '🏆' : 'VS';
       this.data.applySprite(document.getElementById('eSprite'), e.speciesId, e.isShiny);
